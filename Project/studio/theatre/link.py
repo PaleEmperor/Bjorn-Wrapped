@@ -1,7 +1,7 @@
 import ctypes as c,base64
 from pathlib import Path
 from PIL import Image
-url="https://paleemperor.github.io/Bjorn-Wrapped/?v=058ff74"
+url="https://paleemperor.github.io/Bjorn-Wrapped/?v=kenkku"
 class QR(c.Structure):
  _fields_=[('version',c.c_int),('width',c.c_int),('data',c.POINTER(c.c_ubyte))]
 lib=c.CDLL('libqrencode.so.4')

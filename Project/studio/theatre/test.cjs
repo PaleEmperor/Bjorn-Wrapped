@@ -25,10 +25,10 @@ for(const code of ['de','fi','en']){
   assert.equal(note[1],name)
   assert.ok(!note.join(' ').includes(other))
  }
- assert.equal(copyAt(order.indexOf(74))[1],"Kenku")
+ assert.equal(copyAt(order.indexOf(74))[1],"Kenkku")
  for(const name of ["Topi","Reetta"])assert.ok(copyAt(order.indexOf(61))[1].includes(name))
  const narration=order.map((_,i)=>copyAt(i).join(' ')).join(' ')
- for(const name of ['Fabi','Essi','Sini','Eetu','Lauri','Topi','Reetta','Kenku','D&D','Xen','Manuel'])assert.ok(narration.includes(name),name)
+ for(const name of ['Fabi','Essi','Sini','Eetu','Lauri','Topi','Reetta','Kenkku','D&D','Xen','Manuel'])assert.ok(narration.includes(name),name)
  assert.equal($('p').textContent,copyAt(0)[2])
  assert.ok($('main').innerHTML.includes(ui().start))
  for(const marker of [".v.","q-q",":3"])assert.ok(!pages.flat(2).filter(x=>typeof x==="string").join(" ").includes(marker))
