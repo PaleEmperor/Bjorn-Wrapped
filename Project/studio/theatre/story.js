@@ -59,7 +59,7 @@ const pages=[
  ['October · Around the fire','Bread on a stick','I went to a woodland shelter with Kenkku, Topi and Reetta. We grilled food, baked bread on sticks and made pancakes over the fire.\n\nJust two months earlier I’d written home about how quiet my social life was here.']],
  [56,hotpots,
  ['8. November · Polar Fun','Vier Töpfe, drei Stunden','Nach einem Abend mit Freunden im Polar Fun schrieb ich in meiner Bewertung, es hätte sich angefühlt, als wäre ich bei jemandem zu Hause zum Essen eingeladen.\n\nTina, die Besitzerin, las das und meinte, wir sollten uns bei ihr immer wie Familie fühlen.'],
- ['8. marraskuuta · Polar Fun','Neljä pataa, kolme tuntia','Vietimme kavereiden kanssa kolme tuntia hot potin äärellä. Kirjoitin arvosteluun, että tuntui kuin joku olisi kutsunut meidät kotiinsa syömään.\n\nOmistaja Tina luki sen ja sanoi, että voimme aina tuntea olevamme siellä kuin perheenjäsenet.'],
+ ['8. marraskuuta · Polar Fun','Neljä pataa, kolme tuntia','Vietimme kavereiden kanssa kolme tuntia hot potin äärellä. Kirjoitin arvosteluun, että tuntui kuin joku olisi kutsunut meidät kotiinsa syömään.\n\nOmistaja Tintin luki sen ja sanoi, että voimme aina tuntea olevamme siellä kuin perheenjäsenet.'],
  ['8 November · Polar Fun','Four pots, three hours','After three hours of hot pot with friends, I wrote in my review that it felt like someone had invited us home for dinner.\n\nTina, the owner, read it and told us we should always feel like family there.']],
  [68,walk,
  ['14. November · Rovaniemi','Pokémon GO','Ich fange Pokémon, wenn ich sowieso irgendwo hinlaufe. Sini läuft irgendwo hin, um Pokémon zu fangen.\n\nAn dem Morgen hat sie mich dafür geweckt. Also bin ich auch gelaufen.'],
