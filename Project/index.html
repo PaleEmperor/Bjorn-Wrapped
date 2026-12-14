@@ -233,6 +233,31 @@ button[hidden]{display:none}
 @keyframes placeHouse{from{transform:translateY(-360px);opacity:0}}
 .windmill{animation:spin 12s linear infinite}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.languages{display:flex;gap:.32em;flex-wrap:wrap;margin-top:1em}
+.languages button{color:var(--ink);border:1px solid #172e3688;padding:.5em .9em;letter-spacing:.03em;text-transform:none;font-size:clamp(13px,.72em,21px);border-radius:3px}
+.languages button[aria-pressed=true]{color:var(--paper);background:var(--ink)}
+button:focus-visible{outline:3px solid #da8739;outline-offset:3px}
+#book.cover .start{margin-top:.85em}
+h1,p{overflow-wrap:anywhere;hyphens:auto}
+@media(orientation:portrait){
+.languages{justify-content:center}
+#book.cover main{gap:1.75vh}
+#book.cover h1{font-size:clamp(34px,5.6svh,62px);margin:.14em 0}
+#book.cover .stage{max-width:min(100%,48svh)}
+}
+@media(max-width:450px){
+#place{display:none}
+header i{margin-right:auto}
+#screen,#sound{font-size:9px;letter-spacing:.4px}
+#back,#next,.count{letter-spacing:.5px}
+}
+@media(orientation:landscape) and (max-height:550px){
+#book.cover main{padding-block:1dvh}
+#book.cover h1{font-size:2.2em;margin:.12em 0}
+.languages{margin-top:.55em}
+.languages button{padding:.32em .65em;min-height:32px;font-size:12px}
+#book.cover .start{margin-top:.55em}
+}
 
 </style></head>
 <body><div id=book>
@@ -339,6 +364,7 @@ function scene(n){
  case 2:return outside()+tree(865,600,1.8)+at(480,399,anim('land',bag()),1.66)+at(86,254,anim('fly',p(pearl,'M-80 -13L87 -6L-51 26L-25 5Z')+p('#adbfcd','M-25 5L87 -6L-51 26Z')))
  case 6:return garden()+person(286,301,1.3,false,'open','reach',-8)+person(683,184,1.46,true,'wow','rest',10)+at(430,366,anim('ring',line(gold,9,'M0 28A27 27 0 1 1 1 28')+p(pearl,'M-16 -39L-7 -50L10 -50L17 -39L0 -24Z')+at(14,-46,anim('pulse',gleam()))))+blossoms()
  case 11:return outside(true)+person(476,190,1.51,false,'smirk','hold')+at(493,366,anim('measure',fish()),1.54,-6)+at(500,526,anim('measure',rect('#f8c460',-410,-21,820,44)+many(84,i=>rect(ink,-408+i*9.8,-20,2,i%5?10:21))+label('83 cm',0,15,28)))
+ case 17:return room()+anim('carry',person(247,246,1.31,false,'open','hold',10)+person(728,266,1.25,true,'open','hold',9)+at(494,460,shade(rect(pearl,-170,-22,340,38)+rect(pearl,-163,0,36,119)+rect(pearl,125,0,33,119)+oval(peach,-124,-16,28,12)+oval(peach,120,-16,28,12))))
  }
 }
 
@@ -382,7 +408,7 @@ function coverArt(){
  return outside(true)+tree(92,575,2.4)+tree(945,575,2.9)+ground('#123847',498)+person(472,284,1.9,false,'smirk','hold',-5,true)+at(506,483,anim('bob',trout()),1.38,-9)+at(162,142,anim('tumble',shade(oval(red,0,0,90)+oval(pearl,0,0,82)+oval(red,0,0,75)+label('66° N',0,10,38,pearl))),1,-13)+many(6,i=>at(671+i*40,331-i*32,anim('pulse',gleam()),.65))
 }
 function phoneArt(){
- return town()+person(275,261,1.66,false,'wow','phone',-6,true)+at(723,278,anim('buzz',shade(rect(ink,-149,-219,298,438,34)+rect('#2e666f',-133,-202,266,404,24)+rect(ink,-41,-192,82,12,6)+label('+358',0,-44,55,pearl)+label('Suomeksi?',0,9,29,mint)+oval('#4aab86',0,112,49)+line(pearl,16,'M-23 95Q-21 129 21 135M-17 95H-26M21 127V135')+many(2,i=>g(line(gold,10,'M171 -61Q204 -7 171 45M194 -85Q242 -7 194 69'),i?'scale(-1 1)':'')))),1,8)
+ return town()+person(275,261,1.66,false,'wow','phone',-6,true)+at(723,278,anim('buzz',shade(rect(ink,-149,-219,298,438,34)+rect('#2e666f',-133,-202,266,404,24)+rect(ink,-41,-192,82,12,6)+label('+358',0,-44,55,pearl)+label(ui().phone,0,9,26,mint)+oval('#4aab86',0,112,49)+line(pearl,16,'M-23 95Q-21 129 21 135M-17 95H-26M21 127V135')+many(2,i=>g(line(gold,10,'M171 -61Q204 -7 171 45M194 -85Q242 -7 194 69'),i?'scale(-1 1)':'')))),1,8)
 }
 function desk(gameMode){
  let screen=gameMode?many(8,i=>{let k=1-i*.117;return at(0,0,p(i%2?'#314553':'#1a303e','M-310 -160H310V160H-310Z')+line('#678581',4,'M-270 158V-121H270V158')+rect('#b74936',-148,-126,296,10),k)})+anim('lights',rect(gold,-19,-25,38,51))+label('NOISE BELOW',0,111,41,pearl)
@@ -513,7 +539,7 @@ function islands(){
  return rect('#34798a',0,0,1000,600)+many(60,i=>line('#81baba',2,'M'+(i*137%1000)+' '+(i*97%600)+'q23 -7 49 0t45 0'))
   +shade(coast)+many(9,i=>at([82,126,185,531,598,652,866,907,959][i],i<3?352:i<6?202:354,p('#456963','M-51 0L0 -82L54 0Z')+p(pearl,'M-24 -43L0 -82L23 -46L3 -55L-5 -39Z')))
   +anim('route',line('#ffdf8a',10,route))+oval(red,845,454,16)+label('Tromsø',832,511,32)
-  +at(193,259,anim('stamp',oval(red,0,0,28)+oval(pearl,0,0,12)))+label('The islands',182,115,38,pearl)
+  +at(193,259,anim('stamp',oval(red,0,0,28)+oval(pearl,0,0,12)))+label(ui().islands,182,115,38,pearl)
 }
 function midnight(){
  const rays=many(25,i=>at(0,0,p('#ffe29d55','M-6 -100L-23 -620L13 -620L6 -100Z'),1,i*14.4))
@@ -554,55 +580,93 @@ function casting(){
   +at(251,218,many(3,i=>anim('wifi c'+i,line('#fff5b2',11,'M'+(30+i*32)+' -58q40 58 0 116'))))
 }
 
-const added=[
-[0,coverArt,'1 January – 14 December　 /　 2026','Björn<br><em>Wrapped</em>','I moved to Lapland, got engaged and somehow became the guy who wants to show you pictures of his fish.'],
-[2,null,'15 January　 /　 Rovaniemi','I live in Finland now','At 28, I packed up my flat in Germany and moved to Rovaniemi. I kept my job in Germany and started working from here.\n\nThe commute from the bedroom is pretty reasonable.'],
-[62,coldStart,'Winter　 /　 Toyota Auris','Is the drive long enough?','I spent part of my first winter here trying to work out whether my usual short trips gave the battery enough time to recover from starting the car in the cold.'],
-[30,phoneArt,'February　 /　 Learning Finnish','Learning Finnish','With enough time, I can work my way through a surprising amount of Finnish paperwork.\n\nPhone calls are a different story.'],
-[63,invoices,'Spring　 /　 Software engineering','Which date?','At work I tested how well AI could read invoices from different suppliers. A single invoice might have an issue date, a delivery date and a payment deadline.\n\nGetting a date out of it was easy. I wanted to know how often it picked the right one.'],
-[32,water,'April　 /　 Lapland','I took up fishing','I don’t particularly like eating fish. It turns out I can spend hours trying to catch one.'],
-[51,tackle,'Rovaniemi　 /　 Kemijoki','One more lure','I spent a lot of time along the Kemijoki looking for good fishing spots. I read up on how fish behave in different conditions and tried out different lures.'],
-[6,null,'30 May　 /　 Tromsø','I got engaged','I’d planned to propose to Sini on a mountain overlooking Tromsø. The cable car was closed for maintenance, so I asked her in the Arctic-Alpine Botanical Garden instead.\n\nComplete strangers cheered for us.'],
-[64,islands,'May　 /　 Beyond Tromsø','Two bikers in a bar','We met two local bikers who suggested we head out to the islands. We drove about an hour out of Tromsø, between the mountains and along the coast.\n\nI’m glad we took their advice. I’d have missed all of that for another day in town.'],
-[52,nearMiss,'June　 /　 Near the rapids','The one that got away','I nearly caught a pike by the rapids in June. What I remember most is the colour of it, somewhere between gold and bronze.'],
-[42,photos,'June　 /　 Python','Portrait to widescreen','I wrote a Python script to fit portrait photos onto a widescreen display without cropping or stretching them. I used colours and fragments from the original photos to fill the sides.'],
-[65,midnight,'June　 /　 Lapland','The midnight sun','My first summer living here gave me a whole new appreciation for how much you can fit into an evening. I could finish work, head down to the river and still have daylight at midnight.'],
-[40,auris,'Summer　 /　 Toyota Auris','Will it fit?','A couple of months into fishing, I was already comparing inflatable kayaks. My main question was whether I could fit one inside my Toyota Auris.'],
-[33,summer,'Summer　 /　 First fishing season','I broke a rod','I spent most of one weekend fishing. When I broke my rod, I went out, bought another one and carried on.'],
-[11,null,'19 July　 /　 Northern pike','83 cm','I caught an 83 cm pike in my first fishing season. You’d probably expect that to be the catch I’m proudest of.'],
-[43,()=>troutPool(false),'My first season　 /　 The one I wanted','A trout','Trout are hard to catch, and the other people fishing weren’t having any luck. I was pretty pleased to get one with my basic setup.'],
-[44,()=>troutPool(true),'My first season　 /　 The catch I’m proudest of','Two trout','I managed to catch two. I’m more proud of those trout than I am of the pike.\n\nAnd I’m pretty damn happy with the pike.'],
-[53,letter,'Summer　 /　 Writing home','Oma got fish pictures','I wrote to my mum and grandma in Germany about life in Finland. Oma got to see what I caught at Vaattunkiköngäs.\n\nYou’re getting the illustrated version.'],
-[24,gems,'9 August　 /　 Lampivaara','Two stones','I walked about three kilometres on my trip to the Lampivaara amethyst mine. I made friends with the tour guide and got to keep two stones.'],
-[45,forest,'22 August　 /　 Camera roll','Mushroom picking','My August photos go from the amethyst mine to close-ups of mushrooms I found out in the woods. Then it’s back to pictures of water.'],
-[54,party,'23 August　 /　 A new group','“Das sind meine Leute.”','“These are my people.” That’s how I described a roleplaying group I’d found.\n\nIn the same email, I told my family how quiet my social life was and how much I was looking forward to playing in October.'],
-[66,picnic,'By the lake　 /　 Picnic','Dinner by candlelight','One of my favourite meals this year was a picnic by the lake. We had pizza, sausages, fruit and hot cocoa. We lit candles and put some music on.\n\nI’d happily repeat that exact menu.'],
-[25,evening,'9 October　 /　 Northern lights','One more picture','I took a lot of photos of the northern lights on 9 October. Every time I thought I had enough, the sky gave me a reason to take another.'],
-[26,game,'16 October　 /　 Dungeons &amp; Dragons','A new campaign','I started a campaign with Ani, Sven and Reby. Reby played Corvina and I played Varkesh, a hobgoblin fighter.\n\nSome weeks I played D&D two or three times.'],
-[35,tower,'Varkesh　 /　 Der Turm','It started with a token','I wanted a token for Varkesh. I ended up working on a medallion, runes and a tarot card as well. I spent quite a while getting his braids right.'],
-[46,dungeon,'D&D　 /　 Things I wrote','Writing for D&D','I designed a prison escape in the Underdark where the players have to find a way out while their shackles suppress their magic.\n\nI also worked on a winter paladin subclass based on the Julevater.'],
-[47,ice,'20 October　 /　 Last cast','The end of the season','I called it a season on 20 October. Six months earlier, I’d barely started fishing. By December, it was what I missed most about summer.'],
-[55,laavu,'October　 /　 At the laavu','Stockbrot','I went to a laavu with three new friends, Kenku, Topi and Reetta. We grilled food, wrapped bread dough around sticks to bake over the fire and made pancakes.'],
-[67,offline,'Late October　 /　 Keeping in touch','I deleted Instagram','I deleted Instagram in October. I was still sending my mum and grandma long updates from Finland, complete with photos of fish.\n\nOma still gets the full fishing report.'],
-[56,hotpots,'8 November　 /　 Polar Fun','Four hot pots','I went to Polar Fun in Rovaniemi with friends. We ordered four hot pots and stayed for about three hours.\n\nWhen I sat down to write a review, I kept thinking about how welcome we’d felt.'],
-[57,review,'Polar Fun　 /　 The review','Tina read my review','Tingting, who introduced herself as Tina, thanked me for the review. She gave us the drinks that had been forgotten and told us we should always feel like family there.'],
-[68,walk,'14 November　 /　 Rovaniemi','Two ways to play Pokémon GO','I catch Pokémon if I’m walking somewhere anyway. Sini will go for a walk specifically to catch them.\n\nOn the 14th she woke me up for an event. That’s how I ended up walking around Rovaniemi that day.'],
-[58,wishes,'Gaming　 /　 A very short list','My ideal RPG','I’ve been looking for a game I can get lost in the way I did with Gothic and Risen. I want a world worth exploring, a character I enjoy playing and choices that change the story.'],
-[59,healer,'Multiplayer　 /　 Looking for group','Let me heal','I like playing a healer and running dungeons with other people, like I did in WoW. I’d like to skip PvP and the constant sales pitches.\n\nThat narrows the list down considerably.'],
-[69,settlement,'Gaming　 /　 Medieval city builders','I also want to build the town','I spent a fair bit of time looking for medieval city builders. I like figuring out how a settlement works, but I’m just as interested in whether I’d want to walk through it once I’ve built it.'],
-[36,()=>desk(true),'November　 /　 Godot','NOISE BELOW','I got back to working on my game in Godot and decided to move it from 2D to 3D.\n\nThat added an entire dimension of work.'],
-[48,world,'Game development　 /　 Witchmere','Witchmere','I also explored Unreal Engine 5 and started sketching out ideas for Witchmere, a dark fantasy world I’d like to explore as a player.'],
-[37,atlas,'December　 /　 ATLAS','Gaming on Linux','ATLAS runs Bazzite with KDE on a Ryzen 9 5900X. I tested games with Proton, benchmarked my 4070 Ti SUPER and experimented with how much I could run locally on 16 GB of VRAM.'],
-[70,casting,'December　 /　 The home network','From the desk to the TV','I replaced the router, tested the connection and looked into streaming my Linux desktop to the TV wirelessly.\n\nI got between 441 and 499 Mbps on the download tests. Getting a game across the living room was a separate project.'],
-[49,mail,'Ollama　 /　 Qwen3.5 9B','Running AI locally','I got Qwen running on my own GPU. I also experimented with Codex, MCP and AI agents for tasks like sorting email and working on games.\n\nI’m curious how much of a project an agent can handle if I give it a goal and let it work out the steps.'],
-[28,shelf,'Kaamos　 /　 Indoor jungle','Tropical plants in Lapland','I spent a fair bit of time figuring out how to keep my Monstera, angel-wing begonia and snake plant happy through the Arctic winter. I now have a three-tier shelf with LED grow lights.'],
-[60,table,'In the kitchen　 /　 This year','Cooking at home','I tried everything from crispy beef tacos and Finnish macaroni casserole to heart-shaped waffles and chocolate pudding. I also tried to recreate the everyday bread I miss from Germany.'],
-[61,goodbye,'13 December　 /　 Saying goodbye','“Ist natürlich schade.”','Some friends are moving away around New Year. We got together over homemade food to say goodbye.\n\nI’ve stayed close to Fabi back in Germany, so I know friendships can survive a move. I’ll still miss having these people nearby.'],
-[38,homeArt,'14 December　 /　 333 days later','Bring a rod','I moved to Finland in January to live with Sini. I didn’t know who I’d be making Stockbrot with or how much I’d miss standing by a river in December.\n\nThanks to everyone I got to spend time with this year. If you come up next summer, bring a rod.'],
+const languages={de:'Deutsch',fi:'Suomi',en:'English'}
+const controls={
+ de:{start:'Los geht’s',back:'Zurück',next:'Weiter',end:'Ende',on:'Ton an',off:'Ton aus',full:'Vollbild',exit:'Verkleinern',islands:'Die Inseln',phone:'Auf Finnisch?',choose:'Sprache',title:'Mein Jahr in Lappland'},
+ fi:{start:'Aloita',back:'Takaisin',next:'Seuraava',end:'Loppu',on:'Ääni päällä',off:'Ääni pois',full:'Koko näyttö',exit:'Pienennä',islands:'Saaret',phone:'Suomeksi?',choose:'Kieli',title:'Vuoteni Lapissa'},
+ en:{start:'Start',back:'Back',next:'Next',end:'The end',on:'Sound on',off:'Sound off',full:'Full screen',exit:'Exit full screen',islands:'The islands',phone:'In Finnish?',choose:'Language',title:'My year in Lapland'}
+}
+const pages=[
+ [0,coverArt,
+ ['Januar – Dezember 2026','Björn<br><em>Wrapped</em>','Falls wir dieses Jahr zu selten miteinander gesprochen haben, hier ein kleines Lebenszeichen aus Lappland. Ich bin umgezogen, hab mich verlobt und möchte euch unbedingt zwei Fische zeigen.'],
+ ['Tammi–joulukuu 2026','Björn<br><em>Wrapped</em>','Jos tänä vuonna ei juuri ehditty jutella, tässä vähän kuulumisia Lapista. Muutin, menin kihloihin ja haluan ehdottomasti näyttää teille kaksi kalaa.'],
+ ['January – December 2026','Björn<br><em>Wrapped</em>','If we haven’t had much time to catch up, here’s a little update from Lapland. I moved, got engaged and have two fish I really want to show you.']],
+ [2,null,
+ ['15. Januar · Rovaniemi','Diesmal bin ich geblieben','Letztes Jahr war ich noch zu Besuch bei Sini. Im Januar hab ich meine Wohnung in Deutschland ausgeräumt und bin zu ihr nach Finnland gezogen. Meinen Job in Deutschland hab ich behalten.'],
+ ['15. tammikuuta · Rovaniemi','Tällä kertaa jäin','Viime vuonna kävin vielä Suomessa Sinin luona kylässä. Tammikuussa tyhjensin asuntoni Saksassa ja muutin hänen luokseen Rovaniemelle. Jatkoin samassa saksalaisessa firmassa etätöissä.'],
+ ['15 January · Rovaniemi','This time I stayed','Last year I came to Finland to visit Sini. In January I cleared out my flat in Germany and moved in with her in Rovaniemi. I kept my German job and started working from here.']],
+ [30,phoneArt,
+ ['Februar · Finnisch','Läuft doch','Mit genug Zeit komme ich erstaunlich gut durch ein finnisches Formular.\n\nDann klingelt das Telefon.'],
+ ['Helmikuu · Suomen kieli','Hyvinhän tämä sujuu','Kun saan rauhassa lukea, selviän yllättävän hyvin suomenkielisistä lomakkeista.\n\nSitten puhelin soi.'],
+ ['February · Learning Finnish','So far, so good','Give me enough time and I can get through a surprising amount of Finnish paperwork.\n\nThen the phone rings.']],
+ [32,water,
+ ['April · Kemijoki','Ich hab mit dem Angeln angefangen','Ich esse nicht mal besonders gern Fisch. Wie sich herausstellt, kann ich aber stundenlang am Kemijoki stehen und versuchen, einen zu fangen.'],
+ ['Huhtikuu · Kemijoki','Aloin kalastaa','En edes erityisemmin pidä kalan syömisestä. Kävi kuitenkin ilmi, että voin seistä tuntikausia Kemijoen rannalla yrittämässä saada yhden.'],
+ ['April · Kemijoki','I took up fishing','I don’t even like eating fish that much. Turns out I can spend hours on the banks of the Kemijoki trying to catch one.']],
+ [6,null,
+ ['30. Mai · Tromsø','Wir sind verlobt','Ich wollte Sini auf dem Berg über Tromsø einen Antrag machen. Die Seilbahn war wegen Wartungsarbeiten zu. Also hab ich sie im Botanischen Garten gefragt.\n\nWildfremde Leute haben uns zugejubelt.'],
+ ['30. toukokuuta · Tromssa','Menimme kihloihin','Aioin kosia Siniä vuorella Tromssan yllä. Köysirata oli huollossa, joten kosin häntä kasvitieteellisessä puutarhassa.\n\nTäysin tuntemattomat ihmiset hurrasivat meille.'],
+ ['30 May · Tromsø','We got engaged','I’d planned to propose to Sini on a mountain overlooking Tromsø. The cable car was closed for maintenance, so I asked her in the botanical garden.\n\nComplete strangers cheered for us.']],
+ [64,islands,
+ ['Mai · Norwegen','Zwei Biker in einer Bar','Zwei Motorradfahrer aus der Gegend haben uns empfohlen, raus auf die Inseln zu fahren. Eine Stunde später waren wir zwischen Bergen und Meer. Und wir wollten eigentlich noch einen Tag in der Stadt bleiben.'],
+ ['Toukokuu · Norja','Kaksi motoristia baarissa','Pari paikallista motoristia suositteli meille retkeä saarille. Tunnin ajomatkan jälkeen olimme vuorten ja meren välissä. Meidän piti alun perin viettää vielä yksi päivä kaupungissa.'],
+ ['May · Norway','Two bikers in a bar','Two local bikers suggested we drive out to the islands. An hour later we were winding between the mountains and the sea. We’d nearly spent another day in town.']],
+ [65,midnight,
+ ['Juni · Lappland','Mitternachtssonne','Nach Feierabend konnte ich in aller Ruhe an den Fluss fahren. Um Mitternacht war es immer noch hell.\n\n„Ich angle, bis es dunkel wird“ ist hier im Juni ein schlechter Plan.'],
+ ['Kesäkuu · Lappi','Yötön yö','Töiden jälkeen ehti kaikessa rauhassa joelle. Keskiyölläkin oli vielä valoisaa.\n\nKesäkuussa Lapissa on aika huono idea päättää, että lähtee kotiin, kun tulee pimeä.'],
+ ['June · Lapland','The midnight sun','I could finish work, take my time getting to the river and still have daylight at midnight.\n\nFishing until it gets dark is a terrible plan here in June.']],
+ [11,null,
+ ['19. Juli · Mein erster Angelsommer','83 cm','So groß war der Hecht, den ich in meinem ersten Sommer hier gefangen habe. Man könnte meinen, darauf wäre ich am stolzesten.'],
+ ['19. heinäkuuta · Ensimmäinen kalastuskesä','83 cm','Sen mittaisen hauen sain ensimmäisenä kalastuskesänäni. Voisi kuvitella, että juuri siitä olen kaikkein ylpein.'],
+ ['19 July · My first fishing season','83 cm','That’s how long the pike I caught in my first summer here was. You’d think it was the catch I was proudest of.']],
+ [44,()=>troutPool(true),
+ ['Mein erster Angelsommer','Zwei Forellen','Die anderen haben keine einzige Forelle gefangen. Und ich hab mit meiner ganz normalen Ausrüstung gleich zwei erwischt.\n\nDarauf bin ich noch viel stolzer. Und auf den Hecht bin ich schon verdammt stolz.'],
+ ['Ensimmäinen kalastuskesä','Kaksi taimenta','Muut eivät saaneet yhtään taimenta. Minä sain ihan tavallisilla välineilläni kaksi.\n\nNiistä olen vielä paljon ylpeämpi kuin siitä hauesta. Ja siitäkin olen kyllä aika pirun ylpeä.'],
+ ['My first fishing season','Two trout','The other people fishing weren’t catching any trout. I managed to catch two with my basic setup.\n\nI’m even prouder of those two than I am of the pike. And I’m pretty damn proud of the pike.']],
+ [24,gems,
+ ['9. August · Lampivaara','Zwei Amethyste','Bei meinem Ausflug zur Amethystmine hab ich mich mit dem Guide angefreundet. Am Ende durfte ich zwei Steine mitnehmen.'],
+ ['9. elokuuta · Lampivaara','Kaksi ametistia','Kävin Lampivaaran ametistikaivoksella ja ystävystyin oppaan kanssa. Sain lopulta ottaa kaksi kiveä mukaani.'],
+ ['9 August · Lampivaara','Two amethysts','I made friends with the guide on my trip to the amethyst mine. I ended up getting to take two stones home.']],
+ [25,evening,
+ ['9. Oktober · Polarlichter','Nur noch ein Foto','An meinen Fotos vom 9. Oktober sieht man ganz gut, wie oft ich an dem Abend dachte, dass ich jetzt wirklich genug Bilder vom Himmel habe.'],
+ ['9. lokakuuta · Revontulet','Vielä yksi kuva','Lokakuun yhdeksännen päivän kuvista näkee aika hyvin, kuinka monta kertaa sinä iltana ajattelin, että nyt on kyllä jo tarpeeksi kuvia taivaasta.'],
+ ['9 October · Northern lights','One last photo','You can tell from my camera roll how many times that evening I decided I had enough photos of the sky.']],
+ [35,tower,
+ ['16. Oktober · Dungeons &amp; Dragons','Varkesh, der Turm','Für unsere neue Rollenspielrunde brauchte ich ein Bild für meine Spielfigur Varkesh. Am Ende hatte ich ein Medaillon und eine Tarotkarte entworfen. Allein an seinen Zöpfen saß ich ewig.'],
+ ['16. lokakuuta · Dungeons &amp; Dragons','Varkesh, der Turm','Tarvitsin uutta roolipeliä varten kuvan hahmostani Varkeshista. Päädyin suunnittelemaan hänelle myös medaljongin ja tarotkortin. Pelkästään letteihin meni ikuisuus.'],
+ ['16 October · Dungeons &amp; Dragons','Varkesh, der Turm','I needed a picture of my character Varkesh for a new campaign with friends. I ended up designing a medallion and a tarot card. I spent ages just getting his braids right.']],
+ [55,laavu,
+ ['Oktober · Am Lagerfeuer','Stockbrot','Mit Kenku, Topi und Reetta hab ich hier drei neue Freunde gefunden. Wir waren zusammen an einer offenen Schutzhütte im Wald, haben gegrillt, Stockbrot gemacht und Pfannkuchen gebacken.'],
+ ['Lokakuu · Nuotiolla','Tikkuleipää','Sain täältä kolme uutta ystävää. Kävimme Kenkun, Topin ja Reetan kanssa laavulla grillaamassa. Paistoimme nuotiolla tikkuleipää ja lettuja.'],
+ ['October · Around the fire','Bread on a stick','I made three new friends here, Kenku, Topi and Reetta. We went to a woodland shelter, grilled food, baked bread on sticks over the fire and made pancakes.']],
+ [56,hotpots,
+ ['8. November · Polar Fun','Vier Töpfe, drei Stunden','Nach einem Abend mit Freunden im Polar Fun schrieb ich in meiner Bewertung, es hätte sich angefühlt, als wäre ich bei jemandem zu Hause zum Essen eingeladen.\n\nTina, die Besitzerin, las das und meinte, wir sollten uns bei ihr immer wie Familie fühlen.'],
+ ['8. marraskuuta · Polar Fun','Neljä pataa, kolme tuntia','Vietimme kavereiden kanssa kolme tuntia hot potin äärellä. Kirjoitin arvosteluun, että tuntui kuin joku olisi kutsunut meidät kotiinsa syömään.\n\nOmistaja Tina luki sen ja sanoi, että voimme aina tuntea olevamme siellä kuin perheenjäsenet.'],
+ ['8 November · Polar Fun','Four pots, three hours','After three hours of hot pot with friends, I wrote in my review that it felt like someone had invited us home for dinner.\n\nTina, the owner, read it and told us we should always feel like family there.']],
+ [68,walk,
+ ['14. November · Rovaniemi','Pokémon GO','Ich fange Pokémon, wenn ich sowieso irgendwo hinlaufe. Sini läuft irgendwo hin, um Pokémon zu fangen.\n\nAn dem Morgen hat sie mich dafür geweckt. Also bin ich auch gelaufen.'],
+ ['14. marraskuuta · Rovaniemi','Pokémon GO','Minä nappaan Pokémoneja, jos olen muutenkin kävellen matkalla jonnekin. Sini lähtee kävelylle napatakseen Pokémoneja.\n\nSinä aamuna hän herätti minutkin. Niin sitten käveltiin.'],
+ ['14 November · Rovaniemi','Pokémon GO','I catch Pokémon if I’m walking somewhere anyway. Sini goes for a walk specifically to catch Pokémon.\n\nThat morning she woke me up for it. So I went for a walk too.']],
+ [17,null,
+ ['November und Dezember · Zuhause','Noch ein Umzug','Diesmal nur die Möbel. Sini und ich haben fast die ganze Wohnung umgeräumt. Das Kinderzimmer ist inzwischen auch fast fertig.\n\nIch fühle mich hier jetzt viel wohler.'],
+ ['Marras–joulukuu · Kotona','Taas muutettiin','Tällä kertaa muuttivat vain huonekalut. Järjestimme Sinin kanssa melkein koko kodin uudelleen. Lastenhuonekin on jo melkein valmis.\n\nViihdyn täällä nyt paljon paremmin.'],
+ ['November and December · Home','We moved again','Just the furniture this time. Sini and I rearranged almost the entire flat. The little one’s room is nearly finished too.\n\nI feel much more at home here now.']],
+ [61,goodbye,
+ ['13. Dezember · Abschied','Schon wieder Abschied','Ein paar Freunde ziehen um den Jahreswechsel weg. Zum Abschied haben wir zusammen gegessen. Im Januar war ich derjenige, der weggezogen ist. Jetzt gibt es hier schon Leute, die ich vermissen werde.'],
+ ['13. joulukuuta · Läksiäiset','Jäähyväiset','Muutama ystävä muuttaa pois vuodenvaihteessa. Kokoonnuimme vielä syömään yhdessä. Tammikuussa minä olin se, joka lähti. Nyt täällä on jo ihmisiä, joita jään kaipaamaan.'],
+ ['13 December · A farewell dinner','Saying goodbye','Some friends are moving away around New Year. We got together over homemade food to say goodbye. In January I was the one leaving. Now I’ve got people here I’m going to miss.']],
+ [38,homeArt,
+ ['14. Dezember · Rovaniemi','Danke, dass ihr da seid','Danke, dass ihr auch nach meinem Umzug den Kontakt gehalten habt. Und danke an alle, die mich hier so herzlich aufgenommen haben. Ich bin froh, dass es euch gibt.\n\nWenn ihr im Sommer vorbeikommt, bringt eine Angel mit.'],
+ ['14. joulukuuta · Rovaniemi','Kiitos teille','Kiitos teille, jotka olette pitäneet yhteyttä muuton jälkeenkin. Ja kiitos teille, jotka otitte minut täällä niin lämpimästi vastaan. Olen iloinen, että olette elämässäni.\n\nJos tulette kesällä kylään, ottakaa vapa mukaan.'],
+ ['14 December · Rovaniemi','Thanks for sticking around','It meant a lot to me that you kept in touch after I moved. And to those of you I met here, thank you for making me feel welcome. I’m glad you’re in my life.\n\nIf you come up next summer, bring a rod.']],
 ]
-const order=added.map(row=>row[0])
-const story=Object.fromEntries(added.map(([id,draw,...copy])=>[id,copy]))
-const scenes=Object.fromEntries(added.map(([id,draw])=>[id,draw]))
+const order=pages.map(row=>row[0])
+const scenes=Object.fromEntries(pages.map(([id,draw])=>[id,draw]))
+const locales=Object.keys(languages)
+let lang=globalThis.navigator?.language?.slice(0,2)
+if(!locales.includes(lang))lang='en'
+const ui=()=>controls[lang]
+const copyAt=i=>pages[i][2+locales.indexOf(lang)]
 
 const $=s=>document.querySelector(s),music=$('#music'),sound=$('#sound'),less=matchMedia('(prefers-reduced-motion: reduce)').matches
 const fx={turn:new Audio('paper.wav'),chime:new Audio('spark.wav'),bop:new Audio('bop.wav')}
@@ -611,7 +675,7 @@ fx.turn.volume=.3;fx.chime.volume=.48;fx.bop.volume=.38
 let enabled=true,index=0,timer,cue,frame
 const play=a=>{if(enabled&&!document.hidden)a.play().catch(()=>{})}
 sound.onclick=()=>{
- enabled=!enabled;sound.textContent=enabled?'♫ Sound on':'♫ Sound off'
+ enabled=!enabled;sound.textContent='♫ '+(enabled?ui().on:ui().off)
  if(enabled)play(music)
  else [music,...Object.values(fx)].forEach(a=>a.pause())
 }
@@ -630,7 +694,7 @@ fullButton.onclick=async()=>{
   else{await root.requestFullscreen({navigationUI:'hide'});await stayAwake()}
  }catch{fullButton.hidden=true}
 }
-document.addEventListener('fullscreenchange',()=>fullButton.textContent=document.fullscreenElement?'Exit full':'Full screen')
+document.addEventListener('fullscreenchange',()=>fullButton.textContent=document.fullscreenElement?ui().exit:ui().full)
 function fit(){
  const el=$('article')
  if(!el||typeof innerHeight==='undefined')return
@@ -648,15 +712,26 @@ document.addEventListener('visibilitychange',()=>{
  else if(index>0){stayAwake();play(music);fit()}
 })
 
+function languageButtons(){
+ return '<div class="languages" role="group" aria-label="'+ui().choose+'">'+locales.map(code=>
+  '<button type="button" lang="'+code+'" data-lang="'+code+'" aria-pressed="'+(code===lang)+'">'+languages[code]+'</button>'
+ ).join('')+'</div><button class=start>'+ui().start+'　→</button>'
+}
 function show(){
  cancelAnimationFrame(frame);clearTimeout(cue)
- const n=order[index],[date,title,words]=story[n],end=index===order.length-1
- $('#book').className=n===0?'cover':end?'finish':'s'+n+([63,65,66,68,70,30,51,52,40,11,44,24,54,26,46,55,57,59,48,49,60].includes(n)?' flip':'')+([62,66,68,6,25,31,34,35,36,28,44,46,48,49].includes(n)?' dark':'')
- $('main').innerHTML='<div class="stage s'+n+'"><svg viewBox="0 0 1000 600" role="img" aria-label="'+date+'">'+defs+(scenes[n]?scenes[n]():scene(n))+decorate(n)+'</svg><canvas></canvas></div><article><small>'+date+'</small><h1>'+title+'</h1><p></p>'+(!n?'<button class=start>Start　→</button>':'')+'</article>'
+ const n=order[index],[date,title,words]=copyAt(index),end=index===order.length-1
+ const wordsUI=ui()
+ if(root)root.lang=lang
+ document.title='Björn 2026 · '+wordsUI.title
+ sound.textContent='♫ '+(enabled?wordsUI.on:wordsUI.off)
+ fullButton.textContent=document.fullscreenElement?wordsUI.exit:wordsUI.full
+ $('#back').textContent='← '+wordsUI.back
+ $('#book').className=n===0?'cover':end?'finish':'s'+n+([30,6,65,44,25,55,68,61].includes(n)?' flip':'')+([6,25,35,44,61].includes(n)?' dark':'')
+ $('main').innerHTML='<div class="stage s'+n+'"><svg viewBox="0 0 1000 600" role="img" aria-label="'+date+'">'+defs+(scenes[n]?scenes[n]():scene(n))+decorate(n)+'</svg><canvas></canvas></div><article><small>'+date+'</small><h1>'+title+'</h1><p></p>'+(!n?languageButtons():'')+'</article>'
  $('p').textContent=words
  $('#bar').style.width=index/(order.length-1)*100+'%'
  $('.count').textContent=String(index).padStart(2,'0')+' / '+(order.length-1)
- $('#next').textContent=end?'The end':'Next　→'
+ $('#next').textContent=end?wordsUI.end:wordsUI.next+'　→'
  $('#next').disabled=end
  $('footer').inert=!n
  if(!less&&n===11)$("h1").textContent="0 cm"
@@ -670,14 +745,24 @@ function step(d){
  if(next<0||next>=order.length)return
  if(index===0)play(music)
  stayAwake()
- const flip=[2,63,32,6,52,40,11,43,53,24,25,26,47,55,56,58,36,37,28,61,38].includes(order[Math.max(index,next)])
+ const flip=[2,32,6,65,11,24,25,55,68,17,38].includes(order[Math.max(index,next)])
  index=next;clearTimeout(timer);clearTimeout(cue)
  if(flip)play(fx.turn)
  $('#turn').innerHTML=flip&&!less?'<b></b>':''
  if(flip&&!less)timer=setTimeout(show,433)
  else show()
 }
-document.addEventListener('click',e=>{if(!e.target.closest('#sound,#screen'))step(e.target.closest('#back')?-1:1)})
+document.addEventListener('click',e=>{
+ const button=e.target.closest('[data-lang]')
+ if(button){
+  lang=button.dataset.lang
+  show()
+  document.querySelector('[data-lang="'+lang+'"]')?.focus({preventScroll:true})
+  return
+ }
+ if(e.target.closest('#sound,#screen,.languages'))return
+ step(e.target.closest('#back')?-1:1)
+})
 document.addEventListener('keydown',e=>{
  if(e.repeat||e.altKey||e.ctrlKey||e.metaKey)return
  if(e.key==='ArrowRight')step(1)

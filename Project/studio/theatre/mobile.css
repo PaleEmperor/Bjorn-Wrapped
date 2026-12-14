@@ -87,3 +87,28 @@ button[hidden]{display:none}
 @keyframes placeHouse{from{transform:translateY(-360px);opacity:0}}
 .windmill{animation:spin 12s linear infinite}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.languages{display:flex;gap:.32em;flex-wrap:wrap;margin-top:1em}
+.languages button{color:var(--ink);border:1px solid #172e3688;padding:.5em .9em;letter-spacing:.03em;text-transform:none;font-size:clamp(13px,.72em,21px);border-radius:3px}
+.languages button[aria-pressed=true]{color:var(--paper);background:var(--ink)}
+button:focus-visible{outline:3px solid #da8739;outline-offset:3px}
+#book.cover .start{margin-top:.85em}
+h1,p{overflow-wrap:anywhere;hyphens:auto}
+@media(orientation:portrait){
+.languages{justify-content:center}
+#book.cover main{gap:1.75vh}
+#book.cover h1{font-size:clamp(34px,5.6svh,62px);margin:.14em 0}
+#book.cover .stage{max-width:min(100%,48svh)}
+}
+@media(max-width:450px){
+#place{display:none}
+header i{margin-right:auto}
+#screen,#sound{font-size:9px;letter-spacing:.4px}
+#back,#next,.count{letter-spacing:.5px}
+}
+@media(orientation:landscape) and (max-height:550px){
+#book.cover main{padding-block:1dvh}
+#book.cover h1{font-size:2.2em;margin:.12em 0}
+.languages{margin-top:.55em}
+.languages button{padding:.32em .65em;min-height:32px;font-size:12px}
+#book.cover .start{margin-top:.55em}
+}

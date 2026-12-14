@@ -96,5 +96,6 @@ function scene(n){
  case 2:return outside()+tree(865,600,1.8)+at(480,399,anim('land',bag()),1.66)+at(86,254,anim('fly',p(pearl,'M-80 -13L87 -6L-51 26L-25 5Z')+p('#adbfcd','M-25 5L87 -6L-51 26Z')))
  case 6:return garden()+person(286,301,1.3,false,'open','reach',-8)+person(683,184,1.46,true,'wow','rest',10)+at(430,366,anim('ring',line(gold,9,'M0 28A27 27 0 1 1 1 28')+p(pearl,'M-16 -39L-7 -50L10 -50L17 -39L0 -24Z')+at(14,-46,anim('pulse',gleam()))))+blossoms()
  case 11:return outside(true)+person(476,190,1.51,false,'smirk','hold')+at(493,366,anim('measure',fish()),1.54,-6)+at(500,526,anim('measure',rect('#f8c460',-410,-21,820,44)+many(84,i=>rect(ink,-408+i*9.8,-20,2,i%5?10:21))+label('83 cm',0,15,28)))
+ case 17:return room()+anim('carry',person(247,246,1.31,false,'open','hold',10)+person(728,266,1.25,true,'open','hold',9)+at(494,460,shade(rect(pearl,-170,-22,340,38)+rect(pearl,-163,0,36,119)+rect(pearl,125,0,33,119)+oval(peach,-124,-16,28,12)+oval(peach,120,-16,28,12))))
  }
 }

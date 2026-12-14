@@ -5,21 +5,32 @@ fx.turn.volume=.3;fx.chime.volume=.48;fx.bop.volume=.38
 let enabled=true,index=0,timer,cue,frame
 const play=a=>{if(enabled&&!document.hidden)a.play().catch(()=>{})}
 sound.onclick=()=>{
- enabled=!enabled;sound.textContent=enabled?'♫ Sound on':'♫ Sound off'
+ enabled=!enabled;sound.textContent='♫ '+(enabled?ui().on:ui().off)
  if(enabled)play(music)
  else [music,...Object.values(fx)].forEach(a=>a.pause())
 }
 const defs='<defs><linearGradient id="peach" x2="0%" y2="100%"><stop stop-color="#df8067"/><stop offset=".54" stop-color="#ffe6aa"/></linearGradient><linearGradient id="cold" x2="0%" y2="100%"><stop stop-color="#254461"/><stop offset=".59" stop-color="#c1dfd7"/></linearGradient></defs>'
 MOBILE_CODE
+function languageButtons(){
+ return '<div class="languages" role="group" aria-label="'+ui().choose+'">'+locales.map(code=>
+  '<button type="button" lang="'+code+'" data-lang="'+code+'" aria-pressed="'+(code===lang)+'">'+languages[code]+'</button>'
+ ).join('')+'</div><button class=start>'+ui().start+'　→</button>'
+}
 function show(){
  cancelAnimationFrame(frame);clearTimeout(cue)
- const n=order[index],[date,title,words]=story[n],end=index===order.length-1
- $('#book').className=n===0?'cover':end?'finish':'s'+n+([63,65,66,68,70,30,51,52,40,11,44,24,54,26,46,55,57,59,48,49,60].includes(n)?' flip':'')+([62,66,68,6,25,31,34,35,36,28,44,46,48,49].includes(n)?' dark':'')
- $('main').innerHTML='<div class="stage s'+n+'"><svg viewBox="0 0 1000 600" role="img" aria-label="'+date+'">'+defs+(scenes[n]?scenes[n]():scene(n))+decorate(n)+'</svg><canvas></canvas></div><article><small>'+date+'</small><h1>'+title+'</h1><p></p>'+(!n?'<button class=start>Start　→</button>':'')+'</article>'
+ const n=order[index],[date,title,words]=copyAt(index),end=index===order.length-1
+ const wordsUI=ui()
+ if(root)root.lang=lang
+ document.title='Björn 2026 · '+wordsUI.title
+ sound.textContent='♫ '+(enabled?wordsUI.on:wordsUI.off)
+ fullButton.textContent=document.fullscreenElement?wordsUI.exit:wordsUI.full
+ $('#back').textContent='← '+wordsUI.back
+ $('#book').className=n===0?'cover':end?'finish':'s'+n+([30,6,65,44,25,55,68,61].includes(n)?' flip':'')+([6,25,35,44,61].includes(n)?' dark':'')
+ $('main').innerHTML='<div class="stage s'+n+'"><svg viewBox="0 0 1000 600" role="img" aria-label="'+date+'">'+defs+(scenes[n]?scenes[n]():scene(n))+decorate(n)+'</svg><canvas></canvas></div><article><small>'+date+'</small><h1>'+title+'</h1><p></p>'+(!n?languageButtons():'')+'</article>'
  $('p').textContent=words
  $('#bar').style.width=index/(order.length-1)*100+'%'
  $('.count').textContent=String(index).padStart(2,'0')+' / '+(order.length-1)
- $('#next').textContent=end?'The end':'Next　→'
+ $('#next').textContent=end?wordsUI.end:wordsUI.next+'　→'
  $('#next').disabled=end
  $('footer').inert=!n
  if(!less&&n===11)$("h1").textContent="0 cm"
@@ -33,14 +44,24 @@ function step(d){
  if(next<0||next>=order.length)return
  if(index===0)play(music)
  stayAwake()
- const flip=[2,63,32,6,52,40,11,43,53,24,25,26,47,55,56,58,36,37,28,61,38].includes(order[Math.max(index,next)])
+ const flip=[2,32,6,65,11,24,25,55,68,17,38].includes(order[Math.max(index,next)])
  index=next;clearTimeout(timer);clearTimeout(cue)
  if(flip)play(fx.turn)
  $('#turn').innerHTML=flip&&!less?'<b></b>':''
  if(flip&&!less)timer=setTimeout(show,433)
  else show()
 }
-document.addEventListener('click',e=>{if(!e.target.closest('#sound,#screen'))step(e.target.closest('#back')?-1:1)})
+document.addEventListener('click',e=>{
+ const button=e.target.closest('[data-lang]')
+ if(button){
+  lang=button.dataset.lang
+  show()
+  document.querySelector('[data-lang="'+lang+'"]')?.focus({preventScroll:true})
+  return
+ }
+ if(e.target.closest('#sound,#screen,.languages'))return
+ step(e.target.closest('#back')?-1:1)
+})
 document.addEventListener('keydown',e=>{
  if(e.repeat||e.altKey||e.ctrlKey||e.metaKey)return
  if(e.key==='ArrowRight')step(1)

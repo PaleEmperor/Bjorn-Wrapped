@@ -12,7 +12,7 @@ fullButton.onclick=async()=>{
   else{await root.requestFullscreen({navigationUI:'hide'});await stayAwake()}
  }catch{fullButton.hidden=true}
 }
-document.addEventListener('fullscreenchange',()=>fullButton.textContent=document.fullscreenElement?'Exit full':'Full screen')
+document.addEventListener('fullscreenchange',()=>fullButton.textContent=document.fullscreenElement?ui().exit:ui().full)
 function fit(){
  const el=$('article')
  if(!el||typeof innerHeight==='undefined')return

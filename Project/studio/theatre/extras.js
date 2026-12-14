@@ -18,7 +18,7 @@ function islands(){
  return rect('#34798a',0,0,1000,600)+many(60,i=>line('#81baba',2,'M'+(i*137%1000)+' '+(i*97%600)+'q23 -7 49 0t45 0'))
   +shade(coast)+many(9,i=>at([82,126,185,531,598,652,866,907,959][i],i<3?352:i<6?202:354,p('#456963','M-51 0L0 -82L54 0Z')+p(pearl,'M-24 -43L0 -82L23 -46L3 -55L-5 -39Z')))
   +anim('route',line('#ffdf8a',10,route))+oval(red,845,454,16)+label('Tromsø',832,511,32)
-  +at(193,259,anim('stamp',oval(red,0,0,28)+oval(pearl,0,0,12)))+label('The islands',182,115,38,pearl)
+  +at(193,259,anim('stamp',oval(red,0,0,28)+oval(pearl,0,0,12)))+label(ui().islands,182,115,38,pearl)
 }
 function midnight(){
  const rays=many(25,i=>at(0,0,p('#ffe29d55','M-6 -100L-23 -620L13 -620L6 -100Z'),1,i*14.4))
