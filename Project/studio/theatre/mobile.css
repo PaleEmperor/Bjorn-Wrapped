@@ -1,0 +1,89 @@
+#book{min-height:100dvh;padding-left:max(4vw,env(safe-area-inset-left));padding-right:max(4vw,env(safe-area-inset-right));padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+body{-webkit-text-size-adjust:100%;overscroll-behavior:none}
+#screen{border:1px solid currentColor;padding:9px 13px;border-radius:22px;font-size:10px}
+button{min-height:42px}
+button[hidden]{display:none}
+@media(orientation:portrait){
+ header,footer{gap:9px}
+ header i{font-size:19px}
+ #sound,#screen{font-size:9px;padding:8px;letter-spacing:1px}
+ #place{letter-spacing:.7px}
+ main{width:100%;padding-block:2vh;gap:3.5vh}
+ h1,.finish h1{font-size:clamp(29px,4.7svh,51px);margin:7px 0 12px}
+ p{font-size:clamp(16px,2.18svh,23px);line-height:1.35}
+ .finish p{font-size:clamp(15px,2svh,21px)}
+}
+@media(max-width:365px){#place{visibility:hidden;font-size:0}}
+@media(orientation:landscape) and (max-height:850px), (min-aspect-ratio:3/2){
+ #book{min-height:100dvh;padding-left:max(4.5vw,env(safe-area-inset-left));padding-right:max(4.5vw,env(safe-area-inset-right))}
+ header,footer{min-height:11dvh;gap:2vw}
+ main,#book.flip main,#book.cover main{display:grid;grid-template-columns:1.25fr 1fr;width:100%;padding:1dvh 0;gap:3vw;align-items:center}
+ #book.flip main,#book.cover main{grid-template-columns:1fr 1.25fr}
+ #book.flip article,.cover article{grid-column:1;grid-row:1}
+ #book.flip .stage,.cover .stage{grid-column:2;grid-row:1}
+ .stage{width:100%;max-width:107dvh;justify-self:center;align-self:center;border-width:clamp(3px,.7vh,9px)}
+ .stage:before{height:4dvh;top:-2dvh}
+ article{width:100%;font-size:min(2.07vw,4.1dvh)}
+ article h1,.finish h1,.cover h1{font-size:2.08em;margin:.23em 0 .36em;line-height:1}
+ article p,.cover p{font-size:1em;line-height:1.28}
+ .cover h1{font-size:2.85em}
+ .cover .start{margin-top:4dvh}
+ #book.cover footer{display:none}
+ #book.cover main{margin:auto;padding-bottom:7dvh}
+ small,button,#place,.count,#sound,#screen{font-size:clamp(9px,1.55dvh,16px);letter-spacing:1.3px}
+ header i{font-size:clamp(16px,3.8dvh,31px)}
+ #screen,#sound,#back,#next,.start{min-height:32px;padding:1.45dvh 1.9vw}
+ #book header,#book footer{min-height:12dvh}
+ .stage svg .shadow{filter:drop-shadow(2px 3px 2px #1f0e173e)}
+}
+@media(max-height:460px) and (orientation:landscape){
+ .stage svg .shadow{filter:none}
+ .stage svg .personShadow{filter:drop-shadow(3px 4px 3px #1f0e174a)}
+ header,footer{padding:3px 0}
+ .stage{transform:none}
+ #book.flip .stage,.cover .stage{rotate:1deg}
+}
+.buzz{animation:buzz 2.8s infinite}
+@keyframes buzz{3%,9%,15%{transform:rotate(5deg)}6%,12%,18%{transform:rotate(-5deg)}21%{transform:none}}
+.scan{animation:scan 2.4s ease-in-out infinite alternate}
+@keyframes scan{from{transform:translateY(-120px)}to{transform:translateY(120px)}}
+.swim{animation:swim 7s ease-in-out infinite}
+@keyframes swim{0%{transform:translate(-590px,90px)}37%{transform:translate(1px,0)}60%{transform:translate(56px,-18px)}100%{transform:translate(1030px,40px)}}
+.ripples{animation:ripples 2s infinite}
+@keyframes ripples{from{transform:scaleX(.2)}to{transform:scaleX(1.7);opacity:0}}
+.orbit{animation:spin 44s linear infinite}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.drift{animation:drift 3.5s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(-28px,6px) rotate(-3deg)}to{transform:translate(24px,-9px) rotate(4deg)}}
+.arrive{animation:arrive 1.65s var(--ease) both}
+@keyframes arrive{0%,30%{transform:translate(-900px,90px) rotate(-12deg)}}
+.escape{animation:escape 5.3s infinite both}
+@keyframes escape{0%{transform:translate(-760px,180px)}30%,54%{transform:none}72%,100%{transform:translate(592px,788px) rotate(54deg)}}
+.spread{animation:spread 1.8s var(--ease) both}
+@keyframes spread{from{transform:translateX(370px) scaleX(.1)}}
+.post0{animation:send 4.5s linear infinite;--target:-180px}
+.post1{animation:send 4.5s -1.5s linear infinite;--target:0px}
+.post2{animation:send 4.5s -3s linear infinite;--target:180px}
+@keyframes send{from{transform:translate(-90px,0)}60%{transform:translate(477px,0)}95%,100%{transform:translate(856px,var(--target)) scale(.1);opacity:0}}
+.flickerFire{animation:fire .52s ease-in-out infinite alternate}
+@keyframes fire{to{transform:scaleY(.66) rotate(6deg)}}
+.restore{transform-box:fill-box;transform-origin:left;animation:heal 3s ease-in-out infinite}
+@keyframes heal{0%,100%{transform:scaleX(1)}67%{transform:scaleX(.32)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.c0{--i:0}.c1{--i:1}.c2{--i:2}.c3{--i:3}.c4{--i:4}.c5{--i:5}
+.charge,.wifi{animation:lit 3s calc(.32s * var(--i)) infinite both}
+@keyframes lit{0%,100%{opacity:.15}20%,75%{opacity:1}}
+.ignition{animation:startCar 3s ease-in-out both}
+@keyframes startCar{from{transform:rotate(-118deg)}45%{transform:rotate(62deg)}to{transform:rotate(-44deg)}}
+.route path{stroke-dasharray:1900;animation:drawTrip 3s ease-out both}
+@keyframes drawTrip{from{stroke-dashoffset:1900}}
+.lowSun{animation:dip 12s ease-in-out infinite alternate}
+@keyframes dip{from{transform:translate(-87px,-53px)}to{transform:translate(64px,18px)}}
+.melody{animation:musicNote 3s ease-in-out infinite}
+@keyframes musicNote{0%,100%{opacity:0}34%,65%{opacity:1}to{transform:translate(24px,-75px)}}
+.removeApp{animation:gone 1.65s ease-in both}
+@keyframes gone{60%{transform:rotate(-8deg)}80%{transform:scale(1.17)}100%{transform:scale(0)}}
+.settle{animation:placeHouse .88s calc(var(--i)*.16s) var(--ease) both}
+@keyframes placeHouse{from{transform:translateY(-360px);opacity:0}}
+.windmill{animation:spin 12s linear infinite}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
