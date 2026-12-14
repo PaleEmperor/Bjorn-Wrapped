@@ -273,6 +273,10 @@ header i{margin-right:auto}
 }
 @keyframes dogWag{from{transform:rotate(-28deg)}to{transform:rotate(12deg)}}
 @keyframes listen{0%,32%,100%{transform:rotate(0)}45%,74%{transform:rotate(14deg)}}
+@media(prefers-reduced-motion:no-preference){
+ .footfall{animation:printStep .4s both}
+ @keyframes printStep{from{opacity:0;transform:scale(1.3)}}
+}
 
 </style></head>
 <body><div id=book>
@@ -630,6 +634,23 @@ function tinyDog(){
   +oval('#97bdc0',653,529,144,16)+at(611,529,shade(pup),1.23)
   +at(540,249,anim('thought',anim('pulse',heart(red))),1.45,-8)
 }
+function walkingTalk(){
+ const trail=many(9,i=>{
+  const k=.3+i*.118,x=516+64*Math.sin(i*.68)
+  return many(2,j=>at(x+(j?87:-87)*k+(i%2?14:-14)*k,271+19*i+2.55*i*i+j*14,
+   tag('g','class="footfall" style="animation-delay:'+(.15*i+.08*j)+'s"',rect('#628999',-11,-23,22,32,9)+rect('#628999',-10,13,20,12,4)),k,(i%2?11:-11)+Math.cos(i*.68)*21))
+ })
+ const bubble=(x,y,c,reverse)=>at(x,y,anim(reverse?'ping2':'ping',shade(rect(c,-91,-51,182,102,45)
+  +p(c,reverse?'M40 43L68 76L69 32Z':'M-40 43L-68 76L-69 32Z')
+  +many(3,i=>at(37*i-37,0,anim('signalDot c'+i,oval(ink,0,0,10)))))),1,reverse?7:-6)
+ return rect('url(#cold)',0,0,1000,600)+oval('#ffdda3',737,85,47)+many(10,i=>tree(i*115,304,.72+i%4*.19,'#38596b'))
+  +ground('#dbe9de',267)+many(6,i=>tree(i<3?i*133:477+i*128,588-i%3*89,2.9-i%3*.65,'#143542'))
+  +trail+bubble(387,107,pearl,false)+bubble(611,156,gold,true)
+}
+function farewellTable(){
+ const photo=tag('svg','x="-173" y="-116" width="346" height="208" viewBox="0 0 1000 600" overflow="hidden"',laavu())
+ return goodbye()+at(248,202,anim('ping',shade(rect(pearl,-186,-129,372,258)+photo)),.96,-6)
+}
 
 const languages={de:'Deutsch',fi:'Suomi',en:'English'}
 const controls={
@@ -687,9 +708,9 @@ const pages=[
  ['16. lokakuuta · Dungeons &amp; Dragons','Varkesh, der Turm','Tarvitsin vain kuvan hahmostani Varkeshista. Päädyin suunnittelemaan myös medaljongin ja tarotkortin.\n\nKiitos uudelle D&D-porukalleni yhteisistä peli-illoista. Jo alussa ajattelin, että tässä on mun porukka.'],
  ['16 October · Dungeons &amp; Dragons','Varkesh, der Turm','I needed a picture of Varkesh. I ended up designing a medallion and a tarot card.\n\nTo my new D&D group, thanks for all the evenings we’ve spent playing together. I remember thinking, “These are my people.”']],
  [55,laavu,
- ['Oktober · Am Lagerfeuer','Stockbrot','Mit Kenku, Topi und Reetta hab ich am Lagerfeuer gegrillt, Stockbrot gemacht und Pfannkuchen gebacken.\n\nTopi und Reetta, ihr zwei seid für jeden Spaß zu haben. Kenku, ich mag unsere Spaziergänge und die tiefen Gespräche, die sich dabei ergeben.'],
- ['Lokakuu · Nuotiolla','Tikkuleipää','Paistoimme Kenkun, Topin ja Reetan kanssa laavulla tikkuleipää ja lettuja.\n\nTopi ja Reetta, te kaksi olette aina valmiita lähtemään mukaan kaikkeen hauskaan. Kenku, tykkään meidän kävelyistä ja siitä, miten niiden aikana päädytään juttelemaan syvällisiä.'],
- ['October · Around the fire','Bread on a stick','I made pancakes and baked bread on sticks over a fire with Kenku, Topi and Reetta.\n\nTopi and Reetta, you two are always up for a laugh. Kenku, I love how we can go for a walk and end up talking about the big questions in life.']],
+ ['Oktober · Am Lagerfeuer','Stockbrot','Mit Kenku, Topi und Reetta war ich an einer offenen Schutzhütte im Wald. Wir haben gegrillt, Stockbrot gemacht und Pfannkuchen gebacken.\n\nNoch im August hab ich meiner Familie geschrieben, wie ruhig es bei mir in Sachen Freundschaften war.'],
+ ['Lokakuu · Nuotiolla','Tikkuleipää','Kävimme Kenkun, Topin ja Reetan kanssa laavulla grillaamassa. Paistoimme nuotiolla tikkuleipää ja lettuja.\n\nVielä elokuussa olin kirjoittanut kotiin, että seuraelämäni täällä oli aika hiljaista.'],
+ ['October · Around the fire','Bread on a stick','I went to a woodland shelter with Kenku, Topi and Reetta. We grilled food, baked bread on sticks and made pancakes over the fire.\n\nJust two months earlier I’d written home about how quiet my social life was here.']],
  [56,hotpots,
  ['8. November · Polar Fun','Vier Töpfe, drei Stunden','Nach einem Abend mit Freunden im Polar Fun schrieb ich in meiner Bewertung, es hätte sich angefühlt, als wäre ich bei jemandem zu Hause zum Essen eingeladen.\n\nTina, die Besitzerin, las das und meinte, wir sollten uns bei ihr immer wie Familie fühlen.'],
  ['8. marraskuuta · Polar Fun','Neljä pataa, kolme tuntia','Vietimme kavereiden kanssa kolme tuntia hot potin äärellä. Kirjoitin arvosteluun, että tuntui kuin joku olisi kutsunut meidät kotiinsa syömään.\n\nOmistaja Tina luki sen ja sanoi, että voimme aina tuntea olevamme siellä kuin perheenjäsenet.'],
@@ -698,14 +719,18 @@ const pages=[
  ['14. November · Rovaniemi','Pokémon GO','Ich fange Pokémon, wenn ich sowieso irgendwo hinlaufe. Sini läuft irgendwo hin, um Pokémon zu fangen.\n\nAn dem Morgen hat sie mich dafür geweckt. Also bin ich auch gelaufen.'],
  ['14. marraskuuta · Rovaniemi','Pokémon GO','Minä nappaan Pokémoneja, jos olen muutenkin kävellen matkalla jonnekin. Sini lähtee kävelylle napatakseen Pokémoneja.\n\nSinä aamuna hän herätti minutkin. Niin sitten käveltiin.'],
  ['14 November · Rovaniemi','Pokémon GO','I catch Pokémon if I’m walking somewhere anyway. Sini goes for a walk specifically to catch Pokémon.\n\nThat morning she woke me up for it. So I went for a walk too.']],
+ [74,walkingTalk,
+ ['Unsere Spaziergänge · 2026','Kenku','Mit dir geh ich auch für Pokémon GO raus. Am liebsten mag ich aber, wie wir beim Laufen irgendwann über Gott und die Welt reden.\n\nDanke, dass ich mit dir so offen über alles reden kann.'],
+ ['Yhteiset kävelyt · 2026','Kenku','Sun kanssa lähden kyllä pelaamaan Pokémon GO:ta. Parasta on silti se, miten kävellessä päädytään pohtimaan elämän isoja kysymyksiä.\n\nKiitos, että sun kanssa voi puhua ihan kaikesta.'],
+ ['Our walks · 2026','Kenku','I’ll happily go out to play Pokémon GO with you. My favourite part is how we can start out catching Pokémon and end up talking about life.\n\nThanks for being someone I can talk to about anything.']],
  [17,null,
  ['November und Dezember · Zuhause','Noch ein Umzug','Diesmal nur die Möbel. Wir haben fast die ganze Wohnung umgeräumt.\n\nSini, letztes Jahr hab ich noch meine Besuche bei dir geplant. Jetzt bist du meine Verlobte und wir überlegen zusammen, wo der Tisch hin soll. Genau das wollte ich.'],
  ['Marras–joulukuu · Kotona','Taas muutettiin','Tällä kertaa muuttivat vain huonekalut. Järjestimme melkein koko kodin uudelleen.\n\nSini, viime vuonna suunnittelin vielä, milloin pääsisin taas luoksesi. Nyt olet kihlattuni ja mietimme yhdessä, mihin pöytä mahtuu. Juuri tätä mä halusin.'],
  ['November and December · Home','We moved again','Just the furniture this time. We rearranged almost the entire flat.\n\nSini, last year I was planning my next visit to see you. Now you’re my fiancée and we’re figuring out where to put the table. This is exactly what I wanted.']],
- [61,goodbye,
- ['13. Dezember · Abschied','Schon wieder Abschied','Ein paar Freunde ziehen um den Jahreswechsel weg. Zum Abschied haben wir zusammen gegessen. Im Januar war ich derjenige, der weggezogen ist. Jetzt gibt es hier schon Leute, die ich vermissen werde.'],
- ['13. joulukuuta · Läksiäiset','Jäähyväiset','Muutama ystävä muuttaa pois vuodenvaihteessa. Kokoonnuimme vielä syömään yhdessä. Tammikuussa minä olin se, joka lähti. Nyt täällä on jo ihmisiä, joita jään kaipaamaan.'],
- ['13 December · A farewell dinner','Saying goodbye','Some friends are moving away around New Year. We got together over homemade food to say goodbye. In January I was the one leaving. Now I’ve got people here I’m going to miss.']],
+ [61,farewellTable,
+ ['13. Dezember · Abschiedsessen','Topi und Reetta','Ihr zieht zum Jahreswechsel weg. Also saßen wir noch mal zusammen am Tisch und haben gegessen.\n\nWenn ich an euch denke, hab ich uns mit dem Stockbrot am Feuer vor Augen. Ihr zwei seid für jeden Spaß zu haben. Ich werd euch vermissen.'],
+ ['13. joulukuuta · Läksiäiset','Topi ja Reetta','Te muutatte vuodenvaihteessa pois, joten kokoonnuimme vielä saman pöydän ääreen syömään.\n\nKun ajattelen teitä, näen meidät nuotiolla paistamassa tikkuleipää. Te kaksi olette aina mukana kaikessa hauskassa. Mulle tulee teitä ikävä.'],
+ ['13 December · A farewell dinner','Topi and Reetta','You’re moving away around New Year, so we got together for a home-cooked meal to say goodbye.\n\nWhen I think of you two, I picture us baking bread over the fire. You’re always up for a laugh. I’m going to miss you both.']],
  [71,acrossTheDistance,
  ['Deutschland und online · 2026','Trotz der Entfernung','Fabi, wir kennen uns noch aus Deutschland. Schön, dass sich an unserer Freundschaft durch den Umzug nichts geändert hat.\n\nXen, wir haben online längst nicht mehr so viel Zeit füreinander wie früher. Danke, dass du trotzdem da bist.\n\nManuel, du bist und bleibst mein bester Kumpel auf der Arbeit.'],
  ['Saksassa ja verkossa · 2026','Välimatkasta huolimatta','Fabi, olen iloinen, että Saksassa alkanut ystävyytemme jatkui, kun muutin Suomeen.\n\nXen, meillä ei ole enää yhtä paljon aikaa hengailla netissä kuin ennen. Kiitos, että olet silti mukana.\n\nManuel, olet mun paras työkaveri.'],
@@ -789,7 +814,7 @@ function show(){
  sound.textContent='♫ '+(enabled?wordsUI.on:wordsUI.off)
  fullButton.textContent=document.fullscreenElement?wordsUI.exit:wordsUI.full
  $('#back').textContent='← '+wordsUI.back
- $('#book').className=n===0?'cover':end?'finish':'s'+n+([30,6,65,44,25,55,68,61,72].includes(n)?' flip':'')+([6,25,35,44,61,71].includes(n)?' dark':'')
+ $('#book').className=n===0?'cover':end?'finish':'s'+n+([30,6,65,44,25,55,68,61,72].includes(n)?' flip':'')+([6,25,35,44,61,71,74].includes(n)?' dark':'')
  $('main').innerHTML='<div class="stage s'+n+'"><svg viewBox="0 0 1000 600" role="img" aria-label="'+date+'">'+defs+(scenes[n]?scenes[n]():scene(n))+decorate(n)+'</svg><canvas></canvas></div><article><small>'+date+'</small><h1>'+title+'</h1><p></p>'+(!n?languageButtons():'')+'</article>'
  $('p').textContent=words
  $('#bar').style.width=index/(order.length-1)*100+'%'
@@ -861,7 +886,7 @@ function atmosphere(n){
     if(u<0||u>1)return
     ctx.fillStyle='#edfffed9';ctx.beginPath();ctx.arc(582+(a-.5)*1400*u,491-1420*z*u+1250*u*u,1+z*6,0,7);ctx.fill();return
    }
-   const petal=[6,7].includes(n),snow=[2,30,47,38,62,68,73].includes(n)
+   const petal=[6,7].includes(n),snow=[2,30,47,38,62,68,73,74].includes(n)
    if(!snow&&i>(n===7?85:24))return
    if(petal){ctx.fillStyle=['#ffd596','#ffae8b','#fff5d6'][i%3]}
    else ctx.fillStyle=snow?'#fff9e6d9':'#ffe6c052'

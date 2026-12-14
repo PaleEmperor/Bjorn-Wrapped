@@ -94,3 +94,20 @@ function tinyDog(){
   +oval('#97bdc0',653,529,144,16)+at(611,529,shade(pup),1.23)
   +at(540,249,anim('thought',anim('pulse',heart(red))),1.45,-8)
 }
+function walkingTalk(){
+ const trail=many(9,i=>{
+  const k=.3+i*.118,x=516+64*Math.sin(i*.68)
+  return many(2,j=>at(x+(j?87:-87)*k+(i%2?14:-14)*k,271+19*i+2.55*i*i+j*14,
+   tag('g','class="footfall" style="animation-delay:'+(.15*i+.08*j)+'s"',rect('#628999',-11,-23,22,32,9)+rect('#628999',-10,13,20,12,4)),k,(i%2?11:-11)+Math.cos(i*.68)*21))
+ })
+ const bubble=(x,y,c,reverse)=>at(x,y,anim(reverse?'ping2':'ping',shade(rect(c,-91,-51,182,102,45)
+  +p(c,reverse?'M40 43L68 76L69 32Z':'M-40 43L-68 76L-69 32Z')
+  +many(3,i=>at(37*i-37,0,anim('signalDot c'+i,oval(ink,0,0,10)))))),1,reverse?7:-6)
+ return rect('url(#cold)',0,0,1000,600)+oval('#ffdda3',737,85,47)+many(10,i=>tree(i*115,304,.72+i%4*.19,'#38596b'))
+  +ground('#dbe9de',267)+many(6,i=>tree(i<3?i*133:477+i*128,588-i%3*89,2.9-i%3*.65,'#143542'))
+  +trail+bubble(387,107,pearl,false)+bubble(611,156,gold,true)
+}
+function farewellTable(){
+ const photo=tag('svg','x="-173" y="-116" width="346" height="208" viewBox="0 0 1000 600" overflow="hidden"',laavu())
+ return goodbye()+at(248,202,anim('ping',shade(rect(pearl,-186,-129,372,258)+photo)),.96,-6)
+}

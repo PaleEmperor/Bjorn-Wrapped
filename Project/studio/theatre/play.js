@@ -25,7 +25,7 @@ function show(){
  sound.textContent='♫ '+(enabled?wordsUI.on:wordsUI.off)
  fullButton.textContent=document.fullscreenElement?wordsUI.exit:wordsUI.full
  $('#back').textContent='← '+wordsUI.back
- $('#book').className=n===0?'cover':end?'finish':'s'+n+([30,6,65,44,25,55,68,61,72].includes(n)?' flip':'')+([6,25,35,44,61,71].includes(n)?' dark':'')
+ $('#book').className=n===0?'cover':end?'finish':'s'+n+([30,6,65,44,25,55,68,61,72].includes(n)?' flip':'')+([6,25,35,44,61,71,74].includes(n)?' dark':'')
  $('main').innerHTML='<div class="stage s'+n+'"><svg viewBox="0 0 1000 600" role="img" aria-label="'+date+'">'+defs+(scenes[n]?scenes[n]():scene(n))+decorate(n)+'</svg><canvas></canvas></div><article><small>'+date+'</small><h1>'+title+'</h1><p></p>'+(!n?languageButtons():'')+'</article>'
  $('p').textContent=words
  $('#bar').style.width=index/(order.length-1)*100+'%'
@@ -97,7 +97,7 @@ function atmosphere(n){
     if(u<0||u>1)return
     ctx.fillStyle='#edfffed9';ctx.beginPath();ctx.arc(582+(a-.5)*1400*u,491-1420*z*u+1250*u*u,1+z*6,0,7);ctx.fill();return
    }
-   const petal=[6,7].includes(n),snow=[2,30,47,38,62,68,73].includes(n)
+   const petal=[6,7].includes(n),snow=[2,30,47,38,62,68,73,74].includes(n)
    if(!snow&&i>(n===7?85:24))return
    if(petal){ctx.fillStyle=['#ffd596','#ffae8b','#fff5d6'][i%3]}
    else ctx.fillStyle=snow?'#fff9e6d9':'#ffe6c052'
