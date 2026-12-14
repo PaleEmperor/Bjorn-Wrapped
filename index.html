@@ -216,6 +216,23 @@ button[hidden]{display:none}
 .restore{transform-box:fill-box;transform-origin:left;animation:heal 3s ease-in-out infinite}
 @keyframes heal{0%,100%{transform:scaleX(1)}67%{transform:scaleX(.32)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.c0{--i:0}.c1{--i:1}.c2{--i:2}.c3{--i:3}.c4{--i:4}.c5{--i:5}
+.charge,.wifi{animation:lit 3s calc(.32s * var(--i)) infinite both}
+@keyframes lit{0%,100%{opacity:.15}20%,75%{opacity:1}}
+.ignition{animation:startCar 3s ease-in-out both}
+@keyframes startCar{from{transform:rotate(-118deg)}45%{transform:rotate(62deg)}to{transform:rotate(-44deg)}}
+.route path{stroke-dasharray:1900;animation:drawTrip 3s ease-out both}
+@keyframes drawTrip{from{stroke-dashoffset:1900}}
+.lowSun{animation:dip 12s ease-in-out infinite alternate}
+@keyframes dip{from{transform:translate(-87px,-53px)}to{transform:translate(64px,18px)}}
+.melody{animation:musicNote 3s ease-in-out infinite}
+@keyframes musicNote{0%,100%{opacity:0}34%,65%{opacity:1}to{transform:translate(24px,-75px)}}
+.removeApp{animation:gone 1.65s ease-in both}
+@keyframes gone{60%{transform:rotate(-8deg)}80%{transform:scale(1.17)}100%{transform:scale(0)}}
+.settle{animation:placeHouse .88s calc(var(--i)*.16s) var(--ease) both}
+@keyframes placeHouse{from{transform:translateY(-360px);opacity:0}}
+.windmill{animation:spin 12s linear infinite}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 
 </style></head>
 <body><div id=book>
@@ -476,15 +493,80 @@ function goodbye(){
  return room()+rect('#713625',0,388,1000,212)+many(4,i=>at(142+i*216,439+i%2*77,shade(oval(pearl,0,0,98,35)+oval('#c28143',0,-14,69,32)+oval('#ebb755',0,-29,66,21)+many(5,j=>oval('#fff9dc',j*19-35,-28+j%2*6,4,2))),1,i*3-5))+at(529,366,rect(pearl,-24,-87,48,87)+anim('flickerFire',oval(gold,0,-109,13,22)))
 }
 
+function coldStart(){
+ const gauge=oval('#0d1d2b',0,0,168)+oval('#2c4556',0,0,153)+oval('#132738',0,0,143)
+  +many(25,i=>at(0,0,rect(i>20?red:pearl,-3,-132,6,i%4?12:26),1,-120+i*10))
+  +anim('ignition',p('#ff734f','M-8 22L0 -119L8 22Z'))+oval(gold,0,0,13)
+ return town()+ground('#15212d',276)+at(262,418,gauge+label('AURIS',0,86,22,pearl))
+  +at(730,400,shade(rect(pearl,-154,-82,308,164,18)+rect(pearl,151,-33,20,66,5)+rect(ink,-143,-71,286,142,8)
+  +many(5,i=>at(i*53-105,0,anim('charge c'+i,rect(i?mint:gold,-21,-58,42,116,3))))))
+}
+function invoices(){
+ const sheet=rect(pearl,-200,-235,400,470,4)+label('INVOICE',-68,-151,40)+rect(red,88,-192,72,48,4)
+  +many(3,i=>at(-153,-78+i*67,rect('#a5b1a6',0,0,124,10)+rect('#5d7b79',166,0,139,10)))+line(ink,4,'M-156 112H150')+label('€',115,183,43)
+ return wood()+at(308,299,shade(sheet),1,-8)+at(359,294,shade(sheet+anim('scan',rect('#47cca9',-197,-7,394,14))),1,3)
+  +at(756,304,shade(rect(ink,-182,-201,364,402,26)+many(3,i=>at(0,-120+i*119,rect('#294954',-156,-44,312,88,9)+label(['Invoice date','Delivery date','Due date'][i],-21,8,25,pearl)+at(120,1,anim('pulse',label('?',0,9,36,gold)))))))
+}
+function islands(){
+ const coast=p('#8ba98a','M-60 210L114 160L247 231L351 214L415 317L314 390L163 357L88 471L-50 463ZM550 51L686 104L680 198L739 242L659 336L535 318L484 220ZM789 215L860 264L1030 279V623H469L533 443L729 388Z')
+ const route='M845 454Q774 390 670 420T496 369Q441 279 325 297T193 259'
+ return rect('#34798a',0,0,1000,600)+many(60,i=>line('#81baba',2,'M'+(i*137%1000)+' '+(i*97%600)+'q23 -7 49 0t45 0'))
+  +shade(coast)+many(9,i=>at([82,126,185,531,598,652,866,907,959][i],i<3?352:i<6?202:354,p('#456963','M-51 0L0 -82L54 0Z')+p(pearl,'M-24 -43L0 -82L23 -46L3 -55L-5 -39Z')))
+  +anim('route',line('#ffdf8a',10,route))+oval(red,845,454,16)+label('Tromsø',832,511,32)
+  +at(193,259,anim('stamp',oval(red,0,0,28)+oval(pearl,0,0,12)))+label('The islands',182,115,38,pearl)
+}
+function midnight(){
+ const rays=many(25,i=>at(0,0,p('#ffe29d55','M-6 -100L-23 -620L13 -620L6 -100Z'),1,i*14.4))
+ return rect('url(#peach)',0,0,1000,600)+at(520,305,anim('lowSun',anim('orbit',rays)+oval('#fff4bc',0,0,89)))+ground('#76505c',345)+rect('#a76864',0,359,1000,260)
+  +anim('tide',many(40,i=>rect(i%3?'#ffc981':'#fff0ab',484+Math.sin(i*37)*i*3,367+i*6,65+i*2,3)))
+  +many(12,i=>tree(i<6?i*45:538+i*44,565,1.3+(i%4)*.43,ink))+ground(ink,554)
+  +at(505,99,shade(rect(ink,-112,-38,224,76,15)+label('00',-52,16,46,pearl)+anim('lights',label('∶',0,15,44,gold))+label('00',52,16,46,pearl)))
+}
+function picnic(){
+ const pizza=oval('#69322a',0,0,132)+oval('#cd7035',0,0,125)+oval('#ffcc6d',0,0,107)+many(8,i=>at(0,0,oval('#ae4330',0,-71,17)+line('#a96b38',3,'M0 0L46 -111'),1,i*45))
+ const cup=rect(red,-48,-84,96,90,9)+oval(pearl,0,-84,48,10)+oval('#592c23',0,-84,42,8)+line(red,12,'M43 -70Q109 -58 47 -18')
+ return rect('url(#cold)',0,0,1000,600)+oval('#ffedc5',765,74,39)+ground('#21384a',183)+rect('#355c72',0,208,1000,392)+anim('tide',many(32,i=>rect('#91b3ad',i*139%1000,213+i*4,24+i%5*20,3)))+tree(90,350,2)+tree(953,355,1.45)+p('#663637','M77 349H918L1062 605H-60Z')+many(10,i=>rect('#e4aa7455',112*i,352,34,258))+many(5,i=>rect('#e4aa7455',0,356+i*58,1000,14))
+  +at(328,469,g(pizza,'scale(1.34 .78)'))+at(743,501,shade(cup))+at(873,448,shade(cup),.84)
+  +at(560,398,rect(pearl,-30,-112,60,112,4)+anim('flickerFire',oval('#ffd76733',0,-136,93)+oval(gold,0,-136,13,31)+oval(pearl,0,-128,7,19)))
+  +many(3,i=>at(681+47*i,270-i*27,anim('melody',label('♪',0,0,40,pearl)),1,i*9))
+}
+function offline(){
+ const tile=rect('#df644c',-51,-51,102,102,24)+rect(peach,-36,-36,72,72,19)+oval(ink,0,0,24)+oval(pearl,25,-24,5)
+ return rect('#84afad',0,0,1000,600)+at(500,299,shade(rect(ink,-171,-268,342,536,42)+rect('#284354',-155,-249,310,498,36)+rect(ink,-47,-240,94,12,6)
+  +many(6,i=>at(-82+i%2*164,-146+Math.floor(i/2)*139,i===2?anim('removeApp',tile):rect(['#368981','#bb5442',ink,gold,'#5478a1','#806988'][i],-50,-50,100,100,25)+label(['♫','✉','','☀','⌂','✓'][i],0,18,53,pearl)))+rect(pearl,-58,218,116,7,4)),1,-5)
+  +at(740,375,anim('stamp',rect(red,-150,-37,300,74,5)+label('DELETED',0,11,32,pearl)),1,-8)
+}
+function walk(){
+ const trail='M118 527L302 433L258 344L635 128L717 222L563 312L742 420L927 311'
+ return rect('#284e63',0,0,1000,600)+many(7,i=>many(5,j=>at(i*189-113+j*58,130*j-31,rect('#527689',-84,-54,168,109,9),1,-27)))
+  +anim('route',line(gold,12,trail))+many(3,i=>at([288,628,807][i],[409,124,386][i],anim('bob',p(red,'M0 0Q-97 -118 0 -118Q97 -118 0 0Z')+oval(pearl,0,-73,21))))
+  +at(126,337,person(0,0,.81,false,'open','phone',0,true))+ground('#c1dcda',557)
+}
+function settlement(){
+ const mill=rect('#dbb785',-58,-164,116,164)+p('#77343a','M-82 -158L0 -247L82 -158Z')+rect(ink,-16,-62,32,62,7)
+  +at(0,-143,anim('windmill',many(4,i=>at(0,0,rect('#5b3632',-6,-137,12,138)+rect(pearl,5,-134,30,100),1,i*90)))+oval(gold,0,0,15))
+ return rect('url(#peach)',0,0,1000,600)+peaks()+ground('#769070',303)+many(16,i=>tree(i*70,385,1+i%3*.26))+ground('#b3b76d',409)
+  +p('#edcf87','M460 393L535 393L815 620H354Z')+at(487,401,shade(mill))+many(6,i=>at([101,284,732,917,194,814][i],i<4?462:607,anim('settle c'+i,cabin(0,0,1,i%2?'#b45336':'#d18a48')),i<4?.9:1.22))
+}
+function casting(){
+ const tv=rect(ink,-283,-171,566,342,16)+tag('svg','x="-264" y="-151" width="528" height="302" viewBox="0 0 1000 600" overflow="hidden"',world())+oval(mint,243,161,4)
+ return room()+rect('#773a2d',0,500,1000,100)+at(682,305,shade(tv))+at(161,382,shade(rect(ink,-101,-91,202,210,18)+many(2,i=>line(ink,10,'M'+(i?75:-75)+' -79v-119'))+many(5,i=>anim('lights',oval(mint,-62+i*31,71,6)))+label('ATLAS',0,9,29,pearl)))
+  +at(251,218,many(3,i=>anim('wifi c'+i,line('#fff5b2',11,'M'+(30+i*32)+' -58q40 58 0 116'))))
+}
+
 const added=[
 [0,coverArt,'1 January – 14 December　 /　 2026','Björn<br><em>Wrapped</em>','I moved to Lapland, got engaged and somehow became the guy who wants to show you pictures of his fish.'],
 [2,null,'15 January　 /　 Rovaniemi','I live in Finland now','At 28, I packed up my flat in Germany and moved to Rovaniemi. I kept my job in Germany and started working from here.\n\nThe commute from the bedroom is pretty reasonable.'],
+[62,coldStart,'Winter　 /　 Toyota Auris','Is the drive long enough?','I spent part of my first winter here trying to work out whether my usual short trips gave the battery enough time to recover from starting the car in the cold.'],
 [30,phoneArt,'February　 /　 Learning Finnish','Learning Finnish','With enough time, I can work my way through a surprising amount of Finnish paperwork.\n\nPhone calls are a different story.'],
+[63,invoices,'Spring　 /　 Software engineering','Which date?','At work I tested how well AI could read invoices from different suppliers. A single invoice might have an issue date, a delivery date and a payment deadline.\n\nGetting a date out of it was easy. I wanted to know how often it picked the right one.'],
 [32,water,'April　 /　 Lapland','I took up fishing','I don’t particularly like eating fish. It turns out I can spend hours trying to catch one.'],
 [51,tackle,'Rovaniemi　 /　 Kemijoki','One more lure','I spent a lot of time along the Kemijoki looking for good fishing spots. I read up on how fish behave in different conditions and tried out different lures.'],
 [6,null,'30 May　 /　 Tromsø','I got engaged','I’d planned to propose to Sini on a mountain overlooking Tromsø. The cable car was closed for maintenance, so I asked her in the Arctic-Alpine Botanical Garden instead.\n\nComplete strangers cheered for us.'],
+[64,islands,'May　 /　 Beyond Tromsø','Two bikers in a bar','We met two local bikers who suggested we head out to the islands. We drove about an hour out of Tromsø, between the mountains and along the coast.\n\nI’m glad we took their advice. I’d have missed all of that for another day in town.'],
 [52,nearMiss,'June　 /　 Near the rapids','The one that got away','I nearly caught a pike by the rapids in June. What I remember most is the colour of it, somewhere between gold and bronze.'],
 [42,photos,'June　 /　 Python','Portrait to widescreen','I wrote a Python script to fit portrait photos onto a widescreen display without cropping or stretching them. I used colours and fragments from the original photos to fill the sides.'],
+[65,midnight,'June　 /　 Lapland','The midnight sun','My first summer living here gave me a whole new appreciation for how much you can fit into an evening. I could finish work, head down to the river and still have daylight at midnight.'],
 [40,auris,'Summer　 /　 Toyota Auris','Will it fit?','A couple of months into fishing, I was already comparing inflatable kayaks. My main question was whether I could fit one inside my Toyota Auris.'],
 [33,summer,'Summer　 /　 First fishing season','I broke a rod','I spent most of one weekend fishing. When I broke my rod, I went out, bought another one and carried on.'],
 [11,null,'19 July　 /　 Northern pike','83 cm','I caught an 83 cm pike in my first fishing season. You’d probably expect that to be the catch I’m proudest of.'],
@@ -494,19 +576,24 @@ const added=[
 [24,gems,'9 August　 /　 Lampivaara','Two stones','I walked about three kilometres on my trip to the Lampivaara amethyst mine. I made friends with the tour guide and got to keep two stones.'],
 [45,forest,'22 August　 /　 Camera roll','Mushroom picking','My August photos go from the amethyst mine to close-ups of mushrooms I found out in the woods. Then it’s back to pictures of water.'],
 [54,party,'23 August　 /　 A new group','“Das sind meine Leute.”','“These are my people.” That’s how I described a roleplaying group I’d found.\n\nIn the same email, I told my family how quiet my social life was and how much I was looking forward to playing in October.'],
+[66,picnic,'By the lake　 /　 Picnic','Dinner by candlelight','One of my favourite meals this year was a picnic by the lake. We had pizza, sausages, fruit and hot cocoa. We lit candles and put some music on.\n\nI’d happily repeat that exact menu.'],
 [25,evening,'9 October　 /　 Northern lights','One more picture','I took a lot of photos of the northern lights on 9 October. Every time I thought I had enough, the sky gave me a reason to take another.'],
 [26,game,'16 October　 /　 Dungeons &amp; Dragons','A new campaign','I started a campaign with Ani, Sven and Reby. Reby played Corvina and I played Varkesh, a hobgoblin fighter.\n\nSome weeks I played D&D two or three times.'],
 [35,tower,'Varkesh　 /　 Der Turm','It started with a token','I wanted a token for Varkesh. I ended up working on a medallion, runes and a tarot card as well. I spent quite a while getting his braids right.'],
 [46,dungeon,'D&D　 /　 Things I wrote','Writing for D&D','I designed a prison escape in the Underdark where the players have to find a way out while their shackles suppress their magic.\n\nI also worked on a winter paladin subclass based on the Julevater.'],
 [47,ice,'20 October　 /　 Last cast','The end of the season','I called it a season on 20 October. Six months earlier, I’d barely started fishing. By December, it was what I missed most about summer.'],
 [55,laavu,'October　 /　 At the laavu','Stockbrot','I went to a laavu with three new friends, Kenku, Topi and Reetta. We grilled food, wrapped bread dough around sticks to bake over the fire and made pancakes.'],
+[67,offline,'Late October　 /　 Keeping in touch','I deleted Instagram','I deleted Instagram in October. I was still sending my mum and grandma long updates from Finland, complete with photos of fish.\n\nOma still gets the full fishing report.'],
 [56,hotpots,'8 November　 /　 Polar Fun','Four hot pots','I went to Polar Fun in Rovaniemi with friends. We ordered four hot pots and stayed for about three hours.\n\nWhen I sat down to write a review, I kept thinking about how welcome we’d felt.'],
 [57,review,'Polar Fun　 /　 The review','Tina read my review','Tingting, who introduced herself as Tina, thanked me for the review. She gave us the drinks that had been forgotten and told us we should always feel like family there.'],
+[68,walk,'14 November　 /　 Rovaniemi','Two ways to play Pokémon GO','I catch Pokémon if I’m walking somewhere anyway. Sini will go for a walk specifically to catch them.\n\nOn the 14th she woke me up for an event. That’s how I ended up walking around Rovaniemi that day.'],
 [58,wishes,'Gaming　 /　 A very short list','My ideal RPG','I’ve been looking for a game I can get lost in the way I did with Gothic and Risen. I want a world worth exploring, a character I enjoy playing and choices that change the story.'],
 [59,healer,'Multiplayer　 /　 Looking for group','Let me heal','I like playing a healer and running dungeons with other people, like I did in WoW. I’d like to skip PvP and the constant sales pitches.\n\nThat narrows the list down considerably.'],
+[69,settlement,'Gaming　 /　 Medieval city builders','I also want to build the town','I spent a fair bit of time looking for medieval city builders. I like figuring out how a settlement works, but I’m just as interested in whether I’d want to walk through it once I’ve built it.'],
 [36,()=>desk(true),'November　 /　 Godot','NOISE BELOW','I got back to working on my game in Godot and decided to move it from 2D to 3D.\n\nThat added an entire dimension of work.'],
 [48,world,'Game development　 /　 Witchmere','Witchmere','I also explored Unreal Engine 5 and started sketching out ideas for Witchmere, a dark fantasy world I’d like to explore as a player.'],
 [37,atlas,'December　 /　 ATLAS','Gaming on Linux','ATLAS runs Bazzite with KDE on a Ryzen 9 5900X. I tested games with Proton, benchmarked my 4070 Ti SUPER and experimented with how much I could run locally on 16 GB of VRAM.'],
+[70,casting,'December　 /　 The home network','From the desk to the TV','I replaced the router, tested the connection and looked into streaming my Linux desktop to the TV wirelessly.\n\nI got between 441 and 499 Mbps on the download tests. Getting a game across the living room was a separate project.'],
 [49,mail,'Ollama　 /　 Qwen3.5 9B','Running AI locally','I got Qwen running on my own GPU. I also experimented with Codex, MCP and AI agents for tasks like sorting email and working on games.\n\nI’m curious how much of a project an agent can handle if I give it a goal and let it work out the steps.'],
 [28,shelf,'Kaamos　 /　 Indoor jungle','Tropical plants in Lapland','I spent a fair bit of time figuring out how to keep my Monstera, angel-wing begonia and snake plant happy through the Arctic winter. I now have a three-tier shelf with LED grow lights.'],
 [60,table,'In the kitchen　 /　 This year','Cooking at home','I tried everything from crispy beef tacos and Finnish macaroni casserole to heart-shaped waffles and chocolate pudding. I also tried to recreate the everyday bread I miss from Germany.'],
@@ -564,7 +651,7 @@ document.addEventListener('visibilitychange',()=>{
 function show(){
  cancelAnimationFrame(frame);clearTimeout(cue)
  const n=order[index],[date,title,words]=story[n],end=index===order.length-1
- $('#book').className=n===0?'cover':end?'finish':'s'+n+([30,51,52,40,11,44,24,54,26,46,55,57,59,48,49,60].includes(n)?' flip':'')+([6,25,31,34,35,36,28,44,46,48,49].includes(n)?' dark':'')
+ $('#book').className=n===0?'cover':end?'finish':'s'+n+([63,65,66,68,70,30,51,52,40,11,44,24,54,26,46,55,57,59,48,49,60].includes(n)?' flip':'')+([62,66,68,6,25,31,34,35,36,28,44,46,48,49].includes(n)?' dark':'')
  $('main').innerHTML='<div class="stage s'+n+'"><svg viewBox="0 0 1000 600" role="img" aria-label="'+date+'">'+defs+(scenes[n]?scenes[n]():scene(n))+decorate(n)+'</svg><canvas></canvas></div><article><small>'+date+'</small><h1>'+title+'</h1><p></p>'+(!n?'<button class=start>Start　→</button>':'')+'</article>'
  $('p').textContent=words
  $('#bar').style.width=index/(order.length-1)*100+'%'
@@ -574,7 +661,7 @@ function show(){
  $('footer').inert=!n
  if(!less&&n===11)$("h1").textContent="0 cm"
  if(!less)atmosphere(n)
- const delay={35:640,44:1250,6:930,7:420,9:650,11:1150,16:1260,38:520,31:1050,34:1840,24:930,26:1100}[n]
+ const delay={64:1880,67:1810,69:620,35:640,44:1250,6:930,7:420,9:650,11:1150,16:1260,38:520,31:1050,34:1840,24:930,26:1100}[n]
  if(delay)cue=setTimeout(()=>play([35,6,44,38,31,24].includes(n)?fx.chime:fx.bop),delay)
  fit();scrollTo(0,0)
 }
@@ -583,7 +670,7 @@ function step(d){
  if(next<0||next>=order.length)return
  if(index===0)play(music)
  stayAwake()
- const flip=[2,32,6,52,40,11,43,53,24,25,26,47,55,56,58,36,37,28,61,38].includes(order[Math.max(index,next)])
+ const flip=[2,63,32,6,52,40,11,43,53,24,25,26,47,55,56,58,36,37,28,61,38].includes(order[Math.max(index,next)])
  index=next;clearTimeout(timer);clearTimeout(cue)
  if(flip)play(fx.turn)
  $('#turn').innerHTML=flip&&!less?'<b></b>':''
@@ -626,7 +713,7 @@ function atmosphere(n){
     if(u<0||u>1)return
     ctx.fillStyle='#edfffed9';ctx.beginPath();ctx.arc(582+(a-.5)*1400*u,491-1420*z*u+1250*u*u,1+z*6,0,7);ctx.fill();return
    }
-   const petal=[6,7].includes(n),snow=[2,30,47,38].includes(n)
+   const petal=[6,7].includes(n),snow=[2,30,47,38,62,68].includes(n)
    if(!snow&&i>(n===7?85:24))return
    if(petal){ctx.fillStyle=['#ffd596','#ffae8b','#fff5d6'][i%3]}
    else ctx.fillStyle=snow?'#fff9e6d9':'#ffe6c052'
