@@ -112,3 +112,12 @@ header i{margin-right:auto}
 .languages button{padding:.32em .65em;min-height:32px;font-size:12px}
 #book.cover .start{margin-top:.55em}
 }
+.delivery{animation:deliver 6s ease-in-out infinite}
+@keyframes deliver{0%,100%{transform:translate(-303px,151px) rotate(-23deg) scale(.5);opacity:0}28%,58%{transform:translate(0,0) rotate(5deg);opacity:1}86%{transform:translate(307px,149px) rotate(26deg) scale(.5);opacity:0}}
+.signalDot{animation:lit 2s calc(.3s * var(--i)) infinite both}
+@media(prefers-reduced-motion:reduce){.delivery,.signalDot{animation:none}}
+@media(orientation:portrait) and (max-height:640px){
+ #book:not(.cover) main{padding-block:1vh;gap:2vh}
+ #book:not(.cover) .stage{max-width:43svh}
+ #book:not(.cover) p{line-height:1.26}
+}

@@ -58,3 +58,23 @@ function casting(){
  return room()+rect('#773a2d',0,500,1000,100)+at(682,305,shade(tv))+at(161,382,shade(rect(ink,-101,-91,202,210,18)+many(2,i=>line(ink,10,'M'+(i?75:-75)+' -79v-119'))+many(5,i=>anim('lights',oval(mint,-62+i*31,71,6)))+label('ATLAS',0,9,29,pearl)))
   +at(251,218,many(3,i=>anim('wifi c'+i,line('#fff5b2',11,'M'+(30+i*32)+' -58q40 58 0 116'))))
 }
+function acrossTheDistance(){
+ const lights=many(56,i=>oval(pearl,29+i*143%960,34+i*47%310,1+i%3))
+ const mail=shade(rect(pearl,-65,-43,130,86,5)+p('#eab780','M-65 -43L0 19L65 -43Z')+p('#fff5d5','M-65 -43L0 6L65 -43Z')+oval(red,0,9,13)+at(0,9,gleam(),.46))
+ return rect('#15253f',0,0,1000,600)+lights+oval('#ffe0a2',842,105,64)
+  +ground('#2e5168',333)+ground('#396b70',415)+ground('#c2d5ce',502)
+  +many(8,i=>tree(i<4?i*108-36:i*94+256,521,1.3+(i%3)*.52))
+  +cabin(184,516,1.17,'#b65545')+cabin(816,516,1.17,'#bb7047')
+  +tag('path','d="M192 273 Q500 -12 814 273" fill="none" stroke="#ffcd84" stroke-width="5" stroke-dasharray="9 16"')
+  +at(500,132,anim('delivery',mail))
+  +many(3,i=>at(425+73*i,386,anim('signalDot c'+i,oval(gold,0,0,13))))
+}
+function quietCompany(){
+ const mug=(x,y,k,c,flip)=>at(x,y,shade(oval('#503038',0,33,136,127)+oval('#f6d7a4',0,24,135,125)
+  +rect(c,flip?-159:78,-19,84,53,18)+oval(c,0,0,106)+oval(pearl,0,0,94)+oval('#734032',0,0,88)
+  +line('#b57042',9,'M-63 7Q-65 -56 -3 -66')+at(3,3,anim('orbit',line('#f9d09b',7,'M-41 -11Q-26 -45 15 -37Q60 -26 38 14Q13 51 -17 23Q-42 -8 -2 -12Q19 -14 11 4')))),k,flip?24:-19)
+ const bun=shade(oval('#934328',0,0,70,62)+oval('#df863f',0,-8,64,59)+line('#a04b27',9,'M-44 23C-91 -47 39 -92 48 -15S-41 41 -25 -5Q-16 -32 10 -16T4 4')+many(19,i=>oval(pearl,Math.sin(i*7)*45,Math.cos(i*2)*38-6,3)))
+ return wood()+at(674,298,rect('#365d66',-236,-400,472,800)+many(10,i=>rect('#ffffff30',-226+i*50,-390,7,790)),1,14)
+  +mug(253,298,1.32,'#b7422f',true)+mug(750,272,1.24,'#387e84',false)
+  +at(516,467,anim('ping',bun),1.04,-13)+at(465,134,anim('ping2',bun),.88,27)
+}

@@ -25,7 +25,7 @@ function show(){
  sound.textContent='♫ '+(enabled?wordsUI.on:wordsUI.off)
  fullButton.textContent=document.fullscreenElement?wordsUI.exit:wordsUI.full
  $('#back').textContent='← '+wordsUI.back
- $('#book').className=n===0?'cover':end?'finish':'s'+n+([30,6,65,44,25,55,68,61].includes(n)?' flip':'')+([6,25,35,44,61].includes(n)?' dark':'')
+ $('#book').className=n===0?'cover':end?'finish':'s'+n+([30,6,65,44,25,55,68,61,72].includes(n)?' flip':'')+([6,25,35,44,61,71].includes(n)?' dark':'')
  $('main').innerHTML='<div class="stage s'+n+'"><svg viewBox="0 0 1000 600" role="img" aria-label="'+date+'">'+defs+(scenes[n]?scenes[n]():scene(n))+decorate(n)+'</svg><canvas></canvas></div><article><small>'+date+'</small><h1>'+title+'</h1><p></p>'+(!n?languageButtons():'')+'</article>'
  $('p').textContent=words
  $('#bar').style.width=index/(order.length-1)*100+'%'
@@ -44,7 +44,7 @@ function step(d){
  if(next<0||next>=order.length)return
  if(index===0)play(music)
  stayAwake()
- const flip=[2,32,6,65,11,24,25,55,68,17,38].includes(order[Math.max(index,next)])
+ const flip=[2,32,6,65,11,24,25,55,68,17,71,38].includes(order[Math.max(index,next)])
  index=next;clearTimeout(timer);clearTimeout(cue)
  if(flip)play(fx.turn)
  $('#turn').innerHTML=flip&&!less?'<b></b>':''
@@ -81,7 +81,7 @@ function atmosphere(n){
   const t=(now-start)/1000
   ctx.clearRect(0,0,1000,600)
   dots.forEach(([a,b,z],i)=>{
-   if(n===25||n===48){
+   if(n===25||n===48||n===71){
     if(i>51)return
     ctx.fillStyle='rgba(167,240,217,'+(.35+.35*Math.sin(2*t+i))+')'
     ctx.fillRect(a*1000,b*305,1.4+z*2,1.4+z*2)
