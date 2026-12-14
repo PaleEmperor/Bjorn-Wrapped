@@ -267,6 +267,12 @@ header i{margin-right:auto}
  #book:not(.cover) .stage{max-width:43svh}
  #book:not(.cover) p{line-height:1.26}
 }
+@media(prefers-reduced-motion:no-preference){
+ .wag{animation:dogWag .26s ease-in-out infinite alternate}
+ .pupTilt{animation:listen 4s ease-in-out infinite}
+}
+@keyframes dogWag{from{transform:rotate(-28deg)}to{transform:rotate(12deg)}}
+@keyframes listen{0%,32%,100%{transform:rotate(0)}45%,74%{transform:rotate(14deg)}}
 
 </style></head>
 <body><div id=book>
@@ -608,6 +614,22 @@ function quietCompany(){
   +mug(253,298,1.32,'#b7422f',true)+mug(750,272,1.24,'#387e84',false)
   +at(516,467,anim('ping',bun),1.04,-13)+at(465,134,anim('ping2',bun),.88,27)
 }
+function tinyDog(){
+ const fur='#bf6638',cream='#ffe4b2',brown='#703938'
+ const tail=at(82,-35,anim('wag',p(fur,'M-8 -5Q54 -7 49 -65Q89 -37 59 0Q40 20 0 14Z')+p(cream,'M49 -65Q76 -43 68 -19L47 -29Z')))
+ const pup=tail+oval(fur,36,-42,60,46)+p(cream,'M-27 -77Q-47 -40 -18 -8H6L24 -69Z')
+  +oval(brown,64,-19,30,18)+many(2,i=>oval(cream,i*52-18,-7,22,10))
+  +rect('#287372',-32,-82,70,17,6)+oval(gold,-17,-62,9)
+  +at(0,-81,anim('pupTilt',p(fur,'M-53 -38L-29 -75L19 -78L49 -48L45 -8L13 12H-33L-65 -13Z')
+   +p(brown,'M15 -72L52 -64L73 -17L46 4L26 -12Z')
+   +p(cream,'M-47 -37L-88 -42L-78 -17L-46 -5L-17 -21Z')
+   +oval(ink,-83,-41,10,8)+anim('blink',oval(ink,-25,-47,9,10)+oval(pearl,-28,-51,3))
+   +line(brown,3,'M-77 -25Q-64 -19 -57 -28')),1,14)
+ return outside(true)+tree(92,523,2.52)+tree(921,529,2.8)+ground('#e3f0e5',460)
+  +person(318,259,1.67,false,'open','hold',24,true)+ground('#c0dbd9',526)
+  +oval('#97bdc0',653,529,144,16)+at(611,529,shade(pup),1.23)
+  +at(540,249,anim('thought',anim('pulse',heart(red))),1.45,-8)
+}
 
 const languages={de:'Deutsch',fi:'Suomi',en:'English'}
 const controls={
@@ -689,9 +711,13 @@ const pages=[
  ['Saksassa ja verkossa · 2026','Välimatkasta huolimatta','Fabi, olen iloinen, että Saksassa alkanut ystävyytemme jatkui, kun muutin Suomeen.\n\nXen, meillä ei ole enää yhtä paljon aikaa hengailla netissä kuin ennen. Kiitos, että olet silti mukana.\n\nManuel, olet mun paras työkaveri.'],
  ['Germany and online · 2026','Across the distance','Fabi, we’ve been friends since my days in Germany. I’m glad that didn’t change when I moved.\n\nXen, we get less time online together these days. Thanks for sticking around.\n\nManuel, you’re still my work bestie.']],
  [72,quietCompany,
- ['Für euch · 2026','Essi und Eetu','Essi, wir sehen uns nicht so oft, wie ich es gern hätte. Ich verbringe wirklich gern Zeit mit dir und freue mich, dich in letzter Zeit so glücklich zu sehen.\n\nEetu, mit dir ist es einfach entspannt. Genau deshalb häng ich so gern mit dir ab.'],
- ['Teille · 2026','Essi ja Eetu','Essi, nähdään harvemmin kuin haluaisin. Viihdyn sun seurassa, ja on ollut ihana nähdä sut viime aikoina iloisempana.\n\nEetu, sun seurassa on helppo ottaa rennosti. Siksi tykkään viettää aikaa sun kanssa.'],
- ['A note for you · 2026','Essi and Eetu','Essi, we don’t see each other as often as I’d like. I really enjoy your company, and I’m glad to see you happier these days.\n\nEetu, it’s so easy to relax around you. That’s what I enjoy about hanging out with you.']],
+ ['Für dich · 2026','Essi','Wir sehen uns nicht so oft, wie ich es gern hätte. Ich verbringe wirklich gern Zeit mit dir.\n\nUnd es freut mich sehr, dich in letzter Zeit wieder glücklicher zu sehen.'],
+ ['Sinulle · 2026','Essi','Nähdään harvemmin kuin haluaisin. Viihdyn tosi hyvin sun seurassa.\n\nOn ollut ihana nähdä sut viime aikoina iloisempana.'],
+ ['A note for you · 2026','Essi','We don’t see each other as often as I’d like. I really enjoy your company.\n\nIt’s been lovely to see you looking happier lately.']],
+ [73,tinyDog,
+ ['Für dich · 2026','Eetu','Mit dir ist es einfach entspannt. Genau deshalb häng ich so gern mit dir ab.\n\nUnd jetzt hast du auch noch diesen winzigen Hund. Ich hab den Kleinen schon ziemlich ins Herz geschlossen.'],
+ ['Sinulle · 2026','Eetu','Sun seurassa on helppo ottaa rennosti. Siksi tykkään viettää aikaa sun kanssa.\n\nJa nyt sulla on vielä se ihan pieni koira. Oon jo ihan lääpälläni siihen.'],
+ ['A note for you · 2026','Eetu','It’s so easy to relax around you. That’s what I enjoy about hanging out with you.\n\nAnd now you’ve got this tiny dog. I’m already ridiculously fond of the little thing.']],
  [38,homeArt,
  ['14. Dezember · Rovaniemi','Danke, dass ihr da seid','Im Januar bin ich zu Sini nach Finnland gezogen. Damals hatte ich keine Ahnung, mit wem ich hier mal Stockbrot machen würde.\n\nDanke an alle, die geblieben sind, und an alle, die dazugekommen sind. Ich bin froh, dass es euch gibt.\n\nWenn ihr im Sommer vorbeikommt, bringt eine Angel mit.'],
  ['14. joulukuuta · Rovaniemi','Kiitos teille','Tammikuussa muutin Suomeen Sinin luo. Silloin en vielä tiennyt, kenen kanssa täällä paistaisin tikkuleipää.\n\nKiitos teille, jotka pysyitte mukana, ja teille, jotka tulitte elämääni tänä vuonna. Olen iloinen, että olette elämässäni.\n\nJos tulette kesällä kylään, ottakaa vapa mukaan.'],
@@ -773,7 +799,7 @@ function show(){
  $('footer').inert=!n
  if(!less&&n===11)$("h1").textContent="0 cm"
  if(!less)atmosphere(n)
- const delay={64:1880,67:1810,69:620,35:640,44:1250,6:930,7:420,9:650,11:1150,16:1260,38:520,31:1050,34:1840,24:930,26:1100}[n]
+ const delay={64:1880,67:1810,69:620,73:730,35:640,44:1250,6:930,7:420,9:650,11:1150,16:1260,38:520,31:1050,34:1840,24:930,26:1100}[n]
  if(delay)cue=setTimeout(()=>play([35,6,44,38,31,24].includes(n)?fx.chime:fx.bop),delay)
  fit();scrollTo(0,0)
 }
@@ -835,7 +861,7 @@ function atmosphere(n){
     if(u<0||u>1)return
     ctx.fillStyle='#edfffed9';ctx.beginPath();ctx.arc(582+(a-.5)*1400*u,491-1420*z*u+1250*u*u,1+z*6,0,7);ctx.fill();return
    }
-   const petal=[6,7].includes(n),snow=[2,30,47,38,62,68].includes(n)
+   const petal=[6,7].includes(n),snow=[2,30,47,38,62,68,73].includes(n)
    if(!snow&&i>(n===7?85:24))return
    if(petal){ctx.fillStyle=['#ffd596','#ffae8b','#fff5d6'][i%3]}
    else ctx.fillStyle=snow?'#fff9e6d9':'#ffe6c052'

@@ -12,14 +12,19 @@ const requestAnimationFrame=f=>animate=f,cancelAnimationFrame=()=>{},setTimeout=
 function settle(){for(const f of timers.keys()){timers.delete(f);f()}animate(performance.now()+2300)}
 eval(script+`
 const click=id=>handlers.click({target:{closest:s=>s===id}})
-assert.equal(order.length,20)
-assert.equal(new Set(order).size,20)
+assert.equal(order.length,21)
+assert.equal(new Set(order).size,21)
 assert.ok(!html.toLowerCase().includes("parking"))
 for(const f of ['fibre.png','music.mp3','paper.wav','spark.wav','bop.wav'])assert.ok(html.includes(require('fs').readFileSync(f).toString('base64')))
 for(const code of ['de','fi','en']){
  assert.equal(index,0)
  handlers.click({target:{closest:s=>s==='[data-lang]'?{dataset:{lang:code}}:null}})
  assert.equal(lang,code)
+ for(const [id,name,other] of [[72,'Essi','Eetu'],[73,'Eetu','Essi']]){
+  const note=copyAt(order.indexOf(id))
+  assert.equal(note[1],name)
+  assert.ok(!note.join(' ').includes(other))
+ }
  const narration=order.map((_,i)=>copyAt(i).join(' ')).join(' ')
  for(const name of ['Fabi','Essi','Sini','Eetu','Lauri','Topi','Reetta','Kenku','D&D','Xen','Manuel'])assert.ok(narration.includes(name),name)
  assert.equal($('p').textContent,copyAt(0)[2])
@@ -42,5 +47,5 @@ for(let i=order.length-2;i>=0;i--){click('#back');settle();assert.equal(index,i)
 click('#next');click('#next');click('#back');settle();assert.equal(index,1)
 handlers.keydown({key:'ArrowRight'});settle();assert.equal(index,2)
 assert.ok(enabled);sound.onclick();assert.ok(!enabled);sound.onclick();assert.ok(enabled)
-console.log('All 20 scenes in three languages, cues and navigation logic passed')
+console.log('All 21 scenes in three languages, cues and navigation logic passed')
 `)

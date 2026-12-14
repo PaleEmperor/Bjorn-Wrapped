@@ -78,3 +78,19 @@ function quietCompany(){
   +mug(253,298,1.32,'#b7422f',true)+mug(750,272,1.24,'#387e84',false)
   +at(516,467,anim('ping',bun),1.04,-13)+at(465,134,anim('ping2',bun),.88,27)
 }
+function tinyDog(){
+ const fur='#bf6638',cream='#ffe4b2',brown='#703938'
+ const tail=at(82,-35,anim('wag',p(fur,'M-8 -5Q54 -7 49 -65Q89 -37 59 0Q40 20 0 14Z')+p(cream,'M49 -65Q76 -43 68 -19L47 -29Z')))
+ const pup=tail+oval(fur,36,-42,60,46)+p(cream,'M-27 -77Q-47 -40 -18 -8H6L24 -69Z')
+  +oval(brown,64,-19,30,18)+many(2,i=>oval(cream,i*52-18,-7,22,10))
+  +rect('#287372',-32,-82,70,17,6)+oval(gold,-17,-62,9)
+  +at(0,-81,anim('pupTilt',p(fur,'M-53 -38L-29 -75L19 -78L49 -48L45 -8L13 12H-33L-65 -13Z')
+   +p(brown,'M15 -72L52 -64L73 -17L46 4L26 -12Z')
+   +p(cream,'M-47 -37L-88 -42L-78 -17L-46 -5L-17 -21Z')
+   +oval(ink,-83,-41,10,8)+anim('blink',oval(ink,-25,-47,9,10)+oval(pearl,-28,-51,3))
+   +line(brown,3,'M-77 -25Q-64 -19 -57 -28')),1,14)
+ return outside(true)+tree(92,523,2.52)+tree(921,529,2.8)+ground('#e3f0e5',460)
+  +person(318,259,1.67,false,'open','hold',24,true)+ground('#c0dbd9',526)
+  +oval('#97bdc0',653,529,144,16)+at(611,529,shade(pup),1.23)
+  +at(540,249,anim('thought',anim('pulse',heart(red))),1.45,-8)
+}

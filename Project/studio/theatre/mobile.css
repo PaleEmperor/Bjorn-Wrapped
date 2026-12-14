@@ -121,3 +121,9 @@ header i{margin-right:auto}
  #book:not(.cover) .stage{max-width:43svh}
  #book:not(.cover) p{line-height:1.26}
 }
+@media(prefers-reduced-motion:no-preference){
+ .wag{animation:dogWag .26s ease-in-out infinite alternate}
+ .pupTilt{animation:listen 4s ease-in-out infinite}
+}
+@keyframes dogWag{from{transform:rotate(-28deg)}to{transform:rotate(12deg)}}
+@keyframes listen{0%,32%,100%{transform:rotate(0)}45%,74%{transform:rotate(14deg)}}

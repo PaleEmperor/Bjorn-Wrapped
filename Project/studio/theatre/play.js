@@ -35,7 +35,7 @@ function show(){
  $('footer').inert=!n
  if(!less&&n===11)$("h1").textContent="0 cm"
  if(!less)atmosphere(n)
- const delay={64:1880,67:1810,69:620,35:640,44:1250,6:930,7:420,9:650,11:1150,16:1260,38:520,31:1050,34:1840,24:930,26:1100}[n]
+ const delay={64:1880,67:1810,69:620,73:730,35:640,44:1250,6:930,7:420,9:650,11:1150,16:1260,38:520,31:1050,34:1840,24:930,26:1100}[n]
  if(delay)cue=setTimeout(()=>play([35,6,44,38,31,24].includes(n)?fx.chime:fx.bop),delay)
  fit();scrollTo(0,0)
 }
@@ -97,7 +97,7 @@ function atmosphere(n){
     if(u<0||u>1)return
     ctx.fillStyle='#edfffed9';ctx.beginPath();ctx.arc(582+(a-.5)*1400*u,491-1420*z*u+1250*u*u,1+z*6,0,7);ctx.fill();return
    }
-   const petal=[6,7].includes(n),snow=[2,30,47,38,62,68].includes(n)
+   const petal=[6,7].includes(n),snow=[2,30,47,38,62,68,73].includes(n)
    if(!snow&&i>(n===7?85:24))return
    if(petal){ctx.fillStyle=['#ffd596','#ffae8b','#fff5d6'][i%3]}
    else ctx.fillStyle=snow?'#fff9e6d9':'#ffe6c052'
